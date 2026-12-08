@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Neon Pulse</string>
+    <string name="title_activity_main">Neon Pulse</string>
+    <string name="package_name">ir.neonpulse.numberrush</string>
+    <string name="custom_url_scheme">ir.neonpulse.numberrush</string>
+</resources>

@@ -1,0 +1,354 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Self-hosted Vazirmatn Font Family (Zero external CDN calls) */
+@font-face {
+  font-family: 'Vazirmatn';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url('/fonts/vazirmatn-arabic-400-normal.woff2') format('woff2');
+  unicode-range: U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF;
+}
+
+@font-face {
+  font-family: 'Vazirmatn';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url('/fonts/vazirmatn-latin-400-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face {
+  font-family: 'Vazirmatn';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url('/fonts/vazirmatn-arabic-500-normal.woff2') format('woff2');
+  unicode-range: U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF;
+}
+
+@font-face {
+  font-family: 'Vazirmatn';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url('/fonts/vazirmatn-latin-500-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face {
+  font-family: 'Vazirmatn';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url('/fonts/vazirmatn-arabic-600-normal.woff2') format('woff2');
+  unicode-range: U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF;
+}
+
+@font-face {
+  font-family: 'Vazirmatn';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url('/fonts/vazirmatn-latin-600-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face {
+  font-family: 'Vazirmatn';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url('/fonts/vazirmatn-arabic-700-normal.woff2') format('woff2');
+  unicode-range: U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF;
+}
+
+@font-face {
+  font-family: 'Vazirmatn';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url('/fonts/vazirmatn-latin-700-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face {
+  font-family: 'Vazirmatn';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 800;
+  src: url('/fonts/vazirmatn-arabic-800-normal.woff2') format('woff2');
+  unicode-range: U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF;
+}
+
+@font-face {
+  font-family: 'Vazirmatn';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 800;
+  src: url('/fonts/vazirmatn-latin-800-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@layer base {
+  :root {
+    --font-primary: 'Vazirmatn', Tahoma, system-ui, -apple-system, sans-serif;
+    --theme-primary: #0284c7;
+    --theme-secondary: #db2777;
+    --theme-accent: #d97706;
+    --surface-bg: #eef2f8;
+    --surface-card: #ffffff;
+    --surface-subtle: #e2e8f0;
+    --border-hairline: rgba(15, 23, 42, 0.12);
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .dark {
+    --theme-primary: #00ffd1;
+    --theme-secondary: #f82d97;
+    --theme-accent: #ff6a00;
+    --surface-bg: #050814;
+    --surface-card: #090e1f;
+    --surface-subtle: #10182e;
+    --border-hairline: rgba(148, 163, 184, 0.2);
+  }
+
+  body[data-theme="cyan"].dark { --theme-primary: #00ffd1; --theme-secondary: #f82d97; }
+  body[data-theme="magenta"].dark { --theme-primary: #f82d97; --theme-secondary: #00ffd1; }
+  body[data-theme="matrix"].dark { --theme-primary: #2ef8a0; --theme-secondary: #01c4e7; }
+  body[data-theme="gold"].dark { --theme-primary: #ff6a00; --theme-secondary: #01c4e7; }
+  body[data-theme="vapor"].dark { --theme-primary: #c501e2; --theme-secondary: #00ffd1; }
+
+  html,
+  body {
+    font-family: var(--font-primary);
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: contain;
+    overflow-x: hidden;
+  }
+}
+
+.font-display {
+  font-family: var(--font-primary);
+}
+
+.font-mono-num {
+  font-family: var(--font-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.pt-safe {
+  padding-top: max(0.75rem, env(safe-area-inset-top, 0px));
+}
+
+.pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
+}
+
+.pb-nav-safe {
+  padding-bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px));
+}
+
+/* Unified Neon Arcade Game UI System */
+.game-panel {
+  border-radius: 1.35rem;
+  border: 1.5px solid rgba(100, 116, 139, 0.35);
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+}
+
+.dark .game-panel {
+  border-color: rgba(1, 196, 231, 0.34);
+  background: rgba(8, 13, 28, 0.93);
+  box-shadow: 0 0 32px rgba(1, 196, 231, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.game-subcard {
+  border-radius: 1rem;
+  border: 1px solid rgba(148, 163, 184, 0.42);
+  background: #f8fafc;
+}
+
+.dark .game-subcard {
+  border-color: rgba(148, 163, 184, 0.18);
+  background: rgba(13, 20, 42, 0.85);
+}
+
+/* Game-grade compositor animations */
+@keyframes shake-tile {
+  0%, 100% { transform: translate(-50%, -50%) translateX(0); }
+  25% { transform: translate(-50%, -50%) translateX(-5px); }
+  50% { transform: translate(-50%, -50%) translateX(5px); }
+  75% { transform: translate(-50%, -50%) translateX(-3px); }
+}
+
+.animate-tile-shake {
+  animation: shake-tile 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes hint-ring {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); }
+  50% { transform: translate(-50%, -50%) scale(1.08); }
+}
+
+.animate-hint-ring {
+  animation: hint-ring 0.65s ease-in-out infinite;
+}
+
+@keyframes stage-enter {
+  0% { opacity: 0; transform: translateY(10px) scale(0.985); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.animate-stage-enter {
+  animation: stage-enter 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes star-pop {
+  0% { opacity: 0; transform: scale(0.4) rotate(-14deg); }
+  70% { opacity: 1; transform: scale(1.16) rotate(4deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+.animate-star-pop {
+  animation: star-pop 0.38s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes burst-ring {
+  0% { opacity: 0.9; transform: translate(-50%, -50%) scale(0.45); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.9); }
+}
+
+.animate-burst-ring {
+  animation: burst-ring 0.36s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes bomb-detonate-shake {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  15% { transform: translate3d(-10px, 6px, 0) scale(1.02); }
+  30% { transform: translate3d(10px, -8px, 0) scale(1.01); }
+  45% { transform: translate3d(-8px, -5px, 0); }
+  60% { transform: translate3d(7px, 6px, 0); }
+  75% { transform: translate3d(-4px, 2px, 0); }
+}
+
+.animate-bomb-shake {
+  animation: bomb-detonate-shake 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes neon-spark {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) translate3d(0, 0, 0) scale(1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) translate3d(var(--px, 0px), var(--py, 0px), 0) scale(0.15);
+  }
+}
+
+.animate-neon-spark {
+  animation: neon-spark 0.46s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes shockwave-expand {
+  0% { opacity: 0.95; transform: scale(0.2); }
+  100% { opacity: 0; transform: scale(2.8); }
+}
+
+.animate-shockwave {
+  animation: shockwave-expand 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes arcade-sheen {
+  0% { transform: translateX(-120%) skewX(-18deg); }
+  100% { transform: translateX(220%) skewX(-18deg); }
+}
+
+.arcade-cta-sheen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+  transform: translateX(-120%) skewX(-18deg);
+  pointer-events: none;
+}
+
+.arcade-cta-sheen:hover::after {
+  animation: arcade-sheen 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes level-warp-sweep {
+  0% { transform: scaleX(0); opacity: 0.7; }
+  70% { transform: scaleX(1); opacity: 1; }
+  100% { transform: scaleX(1); opacity: 1; }
+}
+
+.animate-level-warp {
+  transform-origin: left center;
+  animation: level-warp-sweep 0.52s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+[dir="rtl"] .animate-level-warp {
+  transform-origin: right center;
+}
+
+@keyframes level-card-pop {
+  0% { opacity: 0; transform: scale(0.94) translateY(8px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.animate-level-card {
+  animation: level-card-pop 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Accessibility: Reduced motion & Focus Mode support */
+@media (prefers-reduced-motion: reduce) {
+  .animate-tile-shake,
+  .animate-hint-ring,
+  .animate-stage-enter,
+  .animate-star-pop,
+  .animate-burst-ring,
+  .animate-neon-spark,
+  .animate-bomb-shake,
+  .animate-shockwave,
+  .animate-level-warp,
+  .animate-level-card,
+  .animate-pulse,
+  .animate-bounce {
+    animation: none !important;
+    transition-duration: 0ms !important;
+  }
+  .arcade-cta-sheen::after {
+    display: none !important;
+  }
+}
+
+body[data-focus="true"] * {
+  text-shadow: none !important;
+}
+
+body[data-reduced-motion="true"] .animate-tile-shake,
+body[data-reduced-motion="true"] .animate-hint-ring,
+body[data-reduced-motion="true"] .animate-stage-enter,
+body[data-reduced-motion="true"] .animate-star-pop,
+body[data-reduced-motion="true"] .animate-burst-ring,
+body[data-reduced-motion="true"] .animate-neon-spark,
+body[data-reduced-motion="true"] .animate-bomb-shake,
+body[data-reduced-motion="true"] .animate-shockwave,
+body[data-reduced-motion="true"] .animate-level-warp,
+body[data-reduced-motion="true"] .animate-level-card,
+body[data-reduced-motion="true"] .animate-pulse,
+body[data-reduced-motion="true"] .animate-bounce {
+  animation: none !important;
+  transition-duration: 0ms !important;
+}
+
+body[data-reduced-motion="true"] .arcade-cta-sheen::after {
+  display: none !important;
+}
