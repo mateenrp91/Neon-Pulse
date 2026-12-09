@@ -35,6 +35,10 @@ bash scripts/collect.sh RUN_ID /path/to/nomora-results-private.pem runs/RUN_ID
 
 Open `runs/RUN_ID/SUMMARY.md` and each persona's `report.md`. Screenshots are under each persona's results folder.
 
+## Human playtesting
+
+Use [docs/NOMORA_HUMAN_PLAYTEST.md](NOMORA_HUMAN_PLAYTEST.md) to collect consistent feedback from at least 5–10 real players. AI personas are useful for exploratory QA but cannot replace real judgments of fun, motivation and long-term replay value.
+
 ## Important limits
 - This repository is private: Android jobs consume the GitHub Actions minutes/compute available to your account.
 - Model usage is billed by the model provider. Six personas at once can cost more than one. To do a cheaper first pass, run only `nima,roya` first, then run the other personas after reviewing the report.
