@@ -235,12 +235,6 @@ export const MainDashboard: React.FC<MainDashboardProps> = ({
   );
   const boostRemainingMins = Math.ceil(boostRemainingMs / 60000);
 
-  // Continue target preview metadata
-  const lastSess = save.sessionHistory[save.sessionHistory.length - 1];
-  const continueMode: GameMode = lastSess?.mode ?? 'number_rush';
-  const continueTier: DifficultyTier =
-    save.adaptiveState[continueMode]?.recommendedTier ?? 'easy';
-  const continueLvl = save.unlockedLevels[continueMode][continueTier];
 
   const handleChooseTier = (mode: GameMode, tier: DifficultyTier) => {
     soundEngine.unlockFromGesture();

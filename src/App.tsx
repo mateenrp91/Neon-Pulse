@@ -967,7 +967,7 @@ export function App() {
             </div>
             <div className="space-y-1.5">
               <h3 className="font-display text-lg font-black text-slate-900 dark:text-white">
-                {isFa ? 'خروج از نئون پالس؟' : 'Exit Neon Pulse?'}
+                {isFa ? 'خروج از نومورا؟' : 'Exit Nomora?'}
               </h3>
               <p className="text-xs text-slate-600 dark:text-slate-300">
                 {isFa

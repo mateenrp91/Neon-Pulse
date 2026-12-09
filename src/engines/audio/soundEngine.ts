@@ -601,7 +601,7 @@ class SoundEngine {
     this.schedulerTimer = setInterval(() => {
       if (!this.ctx || this.ctx.state !== 'running' || !this.activeTrack) return;
       const comp = TRACKS[this.activeTrack];
-      const tempoBoost = 1 + this.urgencyLevel * 0.06;
+      const tempoBoost = (1 + this.urgencyLevel * 0.06) * 0.86;
       const stepDuration = 60 / (comp.bpm * tempoBoost) / 4;
 
       while (this.nextNoteTime < this.ctx.currentTime + 0.16) {
