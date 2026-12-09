@@ -6,9 +6,6 @@
 name: Nomora AI testers
 
 on:
-  push:
-    paths:
-      - ".github/qa-run-once"
   workflow_dispatch:
     inputs:
       android_personas:
