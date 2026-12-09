@@ -1,4 +1,5 @@
 name: Build Android APK
+# Rebuild after exact-source logo preservation update.
 
 on:
   push:
