@@ -1,0 +1,37 @@
+name: Nomora 50-player full game simulation
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [qa/ephemeral-50-user-load]
+
+permissions:
+  contents: read
+
+jobs:
+  game-simulation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm install --legacy-peer-deps
+      - name: Type-check
+        run: npm run lint
+      - name: Run existing unit and integration tests
+        run: npm test
+      - name: Simulate 50 independent players through all game modes
+        run: |
+          mkdir -p "$RUNNER_TEMP/nomora-game-simulation"
+          node --import tsx --test tests/nomora50PlayerSimulation.test.ts 2>&1 | tee "$RUNNER_TEMP/nomora-game-simulation/report.txt"
+      - name: Upload simulation report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nomora-50-player-full-game-simulation
+          path: ${{ runner.temp }}/nomora-game-simulation/report.txt
+          if-no-files-found: warn
+          retention-days: 14
