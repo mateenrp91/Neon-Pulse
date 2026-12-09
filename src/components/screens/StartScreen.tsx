@@ -6,7 +6,6 @@ import { formatDigits, formatNumber } from '../../utils/persian';
 import { getLevelFromXp } from '../../engines/progression/progressionEngine';
 import { soundEngine } from '../../engines/audio/soundEngine';
 
-import neonIconArt from '../../assets/images/neon_pulse_icon_1796394299681.jpg';
 import neonSplashArt from '../../assets/images/neon_pulse_splash_1796394300057.jpg';
 
 interface StartScreenProps {
@@ -32,7 +31,6 @@ export const StartScreen: React.FC<StartScreenProps> = ({
   const copy = getCopy(save.language);
   const xpInfo = getLevelFromXp(save.profile.xp);
   const [heroArtFailed, setHeroArtFailed] = useState(false);
-  const [iconArtFailed, setIconArtFailed] = useState(false);
 
   const isReturning = save.totalGamesPlayed > 0;
   const isMuted = save.audioSettings.muted || !save.audioSettings.enabled;
@@ -99,17 +97,12 @@ export const StartScreen: React.FC<StartScreenProps> = ({
           <div className="relative z-10 space-y-4">
             {/* Emblem */}
             <div className="mx-auto w-24 h-24 rounded-3xl border-2 border-cyan-500/65 dark:border-[#00FFD1]/75 p-1 bg-slate-950 shadow-[0_0_28px_rgba(0,255,209,0.28)] overflow-hidden flex items-center justify-center">
-              {!iconArtFailed ? (
-                <img
-                  src={neonIconArt}
-                  alt={copy.appTitle}
-                  onError={() => setIconArtFailed(true)}
-                  className="w-full h-full object-cover rounded-2xl"
-                  draggable={false}
-                />
-              ) : (
-                <Zap className="w-11 h-11 text-[#00FFD1]" />
-              )}
+              <img
+                src="/nomora-logo.webp"
+                alt={copy.appTitle}
+                className="w-full h-full object-contain rounded-2xl"
+                draggable={false}
+              />
             </div>
 
             <div className="space-y-1.5">
