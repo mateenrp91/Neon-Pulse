@@ -42,9 +42,9 @@ jobs:
           python3 - <<'PY'
           from pathlib import Path
           from PIL import Image
-          source = Image.open("public/nomora-logo.webp").convert("RGB")
-          # Keep the complete original square artwork, including its black background.
-          # Do not create adaptive foreground masks or remove/recolor any pixels.
+          source = Image.open("public/nomora-logo.webp")
+          # Preserve the source image mode, colors, and alpha channel exactly. No added background,
+          # recoloring, transparency flattening, foreground extraction, or adaptive mask.
           for density, size in [
               ("mipmap-mdpi", 48), ("mipmap-hdpi", 72),
               ("mipmap-xhdpi", 96), ("mipmap-xxhdpi", 144),
@@ -53,13 +53,13 @@ jobs:
               folder = Path("android/app/src/main/res") / density
               folder.mkdir(parents=True, exist_ok=True)
               icon = source.resize((size, size), Image.Resampling.LANCZOS)
-              icon.save(folder / "ic_launcher.png", optimize=True)
-              icon.save(folder / "ic_launcher_round.png", optimize=True)
+              icon.save(folder / "ic_launcher.png", format="PNG", optimize=True)
+              icon.save(folder / "ic_launcher_round.png", format="PNG", optimize=True)
           source.resize((512, 512), Image.Resampling.LANCZOS).save(
-              "store-assets/cafe-bazaar-icon-512.png", optimize=True
+              "store-assets/cafe-bazaar-icon-512.png", format="PNG", optimize=True
           )
           source.resize((256, 256), Image.Resampling.LANCZOS).save(
-              "public/favicon.png", optimize=True
+              "public/favicon.png", format="PNG", optimize=True
           )
           PY
           # Force Android to use the exact full-color raster launcher icons.
