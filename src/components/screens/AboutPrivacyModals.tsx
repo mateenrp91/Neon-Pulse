@@ -1,9 +1,12 @@
 import React, { useState } from 'react';
 import {
+  Cloud,
   Info,
   Mail,
   ShieldCheck,
+  Smartphone,
   Sparkles,
+  Trash2,
   X,
 } from 'lucide-react';
 import { Language } from '../../types/game';

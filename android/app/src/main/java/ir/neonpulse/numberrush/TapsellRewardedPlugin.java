@@ -126,7 +126,6 @@ public class TapsellRewardedPlugin extends Plugin {
 
             @Override
             public void error(@NonNull String message) {
-                super.error(message);
                 loadingZones.remove(zoneId);
                 Log.w(TAG, "Rewarded ad preload/request failed for " + zoneId + ": " + message);
                 rejectPendingLoads(zoneId, message);
