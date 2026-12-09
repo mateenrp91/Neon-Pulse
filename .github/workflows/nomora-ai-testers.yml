@@ -10,7 +10,7 @@ on:
     inputs:
       android_personas:
         description: Android personas from personas.json (comma-separated, all = every Android persona, none = skip Android)
-        default: "nima,darya,arman,roya,sina,ava"
+        default: "all"
       ios_personas:
         description: iOS personas from personas.json (comma-separated, all = every iOS persona, none = skip iOS)
         default: "none"
@@ -115,7 +115,7 @@ jobs:
           [ "$KEY" != "$TEMPLATE_KEY" ] || [ "$GITHUB_REPOSITORY" = pierridotite/mobile-agent-testers ] || { echo "::error::results_public.pem is still the template's key: run ./setup.sh, which creates your key and commits it"; exit 1; }
       - id: m
         env:
-          A: ${{ inputs.android_personas || 'nima,darya,arman,roya,sina,ava' }}
+          A: ${{ inputs.android_personas || 'all' }}
           I: ${{ inputs.ios_personas || 'none' }}
           W: ${{ inputs.web_personas || 'none' }}
           U: ${{ inputs.web_url }}
@@ -249,7 +249,7 @@ jobs:
     timeout-minutes: 120
     strategy:
       fail-fast: false
-      max-parallel: 10   # model usage: see "Costs and limits" in the README
+      max-parallel: 10   # 50 personas run in five waves; model usage: see "Costs and limits" in the README
       matrix:
         include: ${{ fromJSON(needs.plan.outputs.android) }}
     steps:
