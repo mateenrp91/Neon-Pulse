@@ -8,7 +8,6 @@ import {
   Brain,
   ChevronRight,
   Flame,
-  Gauge,
   HelpCircle,
   Home,
   Lock,
@@ -544,18 +543,7 @@ export const MainDashboard: React.FC<MainDashboardProps> = ({
                   </span>
                 </span>
                 <span className="text-slate-400" aria-hidden="true">·</span>
-                <button
-                  type="button"
-                  onClick={() => handleNav(onOpenSettings)}
-                  className="inline-flex items-center gap-1.5 text-slate-700 dark:text-slate-200 hover:text-cyan-700 dark:hover:text-[#00FFD1] min-h-[38px]"
-                >
-                  <Gauge className="w-4 h-4 text-cyan-600 dark:text-[#00FFD1] shrink-0" />
-                  <span>
-                    {copy.speeds[save.gameSpeed]}
-                  </span>
-                </button>
-                <span className="text-slate-400 hidden sm:inline" aria-hidden="true">·</span>
-                <span className="font-mono-num text-cyan-700 dark:text-[#00FFD1] hidden sm:inline">
+                <span className="font-mono-num text-cyan-700 dark:text-[#00FFD1] inline">
                   {isFa
                     ? `راهنما: ${formatDigits(save.hintTokens, save.language)}`
                     : `Hints: ${save.hintTokens}`}
@@ -570,14 +558,14 @@ export const MainDashboard: React.FC<MainDashboardProps> = ({
                       soundEngine.playNav();
                       onWatchRewardedAd('hint_tokens');
                     }}
-                    className="min-h-[38px] px-3 py-1.5 rounded-xl border border-amber-500/55 bg-amber-500/12 text-amber-800 dark:text-amber-300 text-xs font-black inline-flex items-center gap-1.5"
+                    className="min-h-[32px] px-3 py-1 rounded-xl border border-amber-500/55 bg-amber-500/12 text-amber-800 dark:text-amber-300 text-xs font-black inline-flex items-center gap-1.5"
                   >
                     <Sparkles className="w-3.5 h-3.5 shrink-0" />
                     <span>{isFa ? '+۲ راهنما (تبلیغ)' : '+2 Hints (Ad)'}</span>
                   </button>
 
                   {boostRemainingMs > 0 ? (
-                    <span className="min-h-[38px] px-3 py-1.5 rounded-xl border border-emerald-500/55 bg-emerald-500/12 text-emerald-700 dark:text-[#2EF8A0] text-xs font-black inline-flex items-center gap-1.5">
+                    <span className="min-h-[32px] px-3 py-1 rounded-xl border border-emerald-500/55 bg-emerald-500/12 text-emerald-700 dark:text-[#2EF8A0] text-xs font-black inline-flex items-center gap-1.5">
                       <Zap className="w-3.5 h-3.5 shrink-0" />
                       <span>
                         {isFa
@@ -592,7 +580,7 @@ export const MainDashboard: React.FC<MainDashboardProps> = ({
                         soundEngine.playNav();
                         onWatchRewardedAd('neon_boost');
                       }}
-                      className="min-h-[38px] px-3 py-1.5 rounded-xl border border-cyan-500/55 bg-cyan-500/12 text-cyan-800 dark:text-[#00FFD1] text-xs font-black inline-flex items-center gap-1.5"
+                      className="min-h-[32px] px-3 py-1 rounded-xl border border-cyan-500/55 bg-cyan-500/12 text-cyan-800 dark:text-[#00FFD1] text-xs font-black inline-flex items-center gap-1.5"
                     >
                       <Tv className="w-3.5 h-3.5 shrink-0" />
                       <span>{isFa ? 'تقویت +۲۵٪ XP (تبلیغ)' : '+25% XP Boost (Ad)'}</span>

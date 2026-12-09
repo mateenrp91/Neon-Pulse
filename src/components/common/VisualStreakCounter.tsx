@@ -54,7 +54,7 @@ export const VisualStreakCounter: React.FC<VisualStreakCounterProps> = ({
     <button
       type="button"
       onClick={onOpenDaily}
-      className="game-panel w-full h-full p-3 sm:p-3.5 flex flex-col justify-between gap-2 text-left rtl:text-right border-orange-500/45 dark:border-[#FF6A00]/45 hover:-translate-y-0.5 hover:border-orange-500 dark:hover:border-[#00FFD1] transition-all duration-150 group"
+      className="game-panel w-full h-auto p-3 sm:p-3.5 flex flex-col justify-between gap-2 text-left rtl:text-right border-orange-500/45 dark:border-[#FF6A00]/45 hover:-translate-y-0.5 hover:border-orange-500 dark:hover:border-[#00FFD1] transition-all duration-150 group"
     >
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-3 min-w-0">
