@@ -204,3 +204,212 @@ test('50 independent players complete deterministic simulations across every Nom
     result: 'PASS',
   }, null, 2));
 });
+
+
+test('50 players exercise wins, timeouts, anti-cheat rejection, and rewarded-ad transaction safety', () => {
+  let acceptedWins = 0;
+  let acceptedTimeouts = 0;
+  let rejectedTampering = 0;
+  let grantedRewards = 0;
+  let rejectedDuplicateRewards = 0;
+
+  for (let player = 1; player <= PLAYERS; player++) {
+    const playerId = `qa-player-${String(player).padStart(2, '0')}`;
+    let save = createFreshSave();
+
+    for (const mode of modes) {
+      for (const tier of tiers) {
+        const level = generateLevelConfig({
+          mode,
+          tier,
+          id: ((player - 1) % 5) + 1,
+          playMode: 'adaptive',
+          forcedSeed: `${playerId}:scenario:${mode}:${tier}`,
+        });
+        const tileCount = level.maxNumber;
+        const completionTime = Math.max(3000, tileCount * 220);
+        const win = calculateFinalScore({
+          mode,
+          tier,
+          timeMs: completionTime,
+          targetTime3Star: level.targetTime3Star,
+          correctSelections: tileCount,
+          incorrectSelections: 0,
+          missedTargets: 0,
+          ruleSwitchErrors: 0,
+          maxCombo: tileCount,
+          hintPenaltyTotal: 0,
+          isTimeExpired: false,
+        });
+        const scoreCheck = validateScoreSubmission({
+          callsign: playerId,
+          mode,
+          tier,
+          levelId: level.id,
+          score: win.score,
+          accuracy: win.accuracy,
+          timeMs: completionTime,
+          correctSelections: tileCount,
+          wrongTaps: 0,
+          ruleSwitchErrors: 0,
+          maxCombo: tileCount,
+          hintsUsed: 0,
+          earnedStars: win.stars,
+          isTimeExpired: false,
+          sessionId: `${playerId}-${mode}-${tier}-win`,
+        });
+        assert.equal(scoreCheck.valid, true, `valid win should pass score validation: ${playerId}/${mode}/${tier} ${scoreCheck.reason ?? ''}`);
+
+        const runCheck = validateRunSubmission({
+          sessionNonce: `${playerId}-nonce-${mode}-${tier}`,
+          mode,
+          tier,
+          stageNumber: level.id,
+          score: win.score,
+          timeMs: completionTime,
+          accuracy: 100,
+          correctSelections: tileCount,
+          wrongTaps: 0,
+          missedTargets: 0,
+          ruleSwitchErrors: 0,
+          maxCombo: tileCount,
+          hintsUsed: 0,
+          starsEarned: win.stars,
+          isVictory: true,
+        });
+        assert.notEqual(runCheck.status, 'rejected', `valid win should not be rejected: ${playerId}/${mode}/${tier}`);
+        acceptedWins++;
+
+        const partial = Math.max(1, Math.floor(tileCount / 2));
+        const timeout = calculateFinalScore({
+          mode,
+          tier,
+          timeMs: Math.round(level.targetTime3Star * 1.4),
+          targetTime3Star: level.targetTime3Star,
+          correctSelections: partial,
+          incorrectSelections: 2,
+          missedTargets: tileCount - partial,
+          ruleSwitchErrors: 0,
+          maxCombo: partial,
+          hintPenaltyTotal: 75,
+          isTimeExpired: true,
+        });
+        assert.equal(timeout.stars, 0, 'timed-out sessions must not award stars');
+        const timeoutCheck = validateScoreSubmission({
+          callsign: playerId,
+          mode,
+          tier,
+          levelId: level.id,
+          score: timeout.score,
+          accuracy: timeout.accuracy,
+          timeMs: Math.round(level.targetTime3Star * 1.4),
+          correctSelections: partial,
+          wrongTaps: 2,
+          ruleSwitchErrors: 0,
+          maxCombo: partial,
+          hintsUsed: 1,
+          earnedStars: 0,
+          isTimeExpired: true,
+          sessionId: `${playerId}-${mode}-${tier}-timeout`,
+        });
+        assert.equal(timeoutCheck.valid, true, `valid timeout result should pass: ${playerId}/${mode}/${tier} ${timeoutCheck.reason ?? ''}`);
+
+        const timeoutRunCheck = validateRunSubmission({
+          sessionNonce: `${playerId}-timeout-${mode}-${tier}`,
+          mode,
+          tier,
+          stageNumber: level.id,
+          score: timeout.score,
+          timeMs: Math.round(level.targetTime3Star * 1.4),
+          accuracy: timeout.accuracy,
+          correctSelections: partial,
+          wrongTaps: 2,
+          missedTargets: tileCount - partial,
+          ruleSwitchErrors: 0,
+          maxCombo: partial,
+          hintsUsed: 1,
+          starsEarned: 0,
+          isVictory: false,
+        });
+        assert.notEqual(timeoutRunCheck.status, 'rejected', `timeout should not be rejected: ${playerId}/${mode}/${tier}`);
+        acceptedTimeouts++;
+
+        const tampered = validateScoreSubmission({
+          callsign: playerId,
+          mode,
+          tier,
+          levelId: level.id,
+          score: 50000,
+          accuracy: 100,
+          timeMs: 100,
+          correctSelections: tileCount,
+          wrongTaps: 0,
+          maxCombo: tileCount,
+          hintsUsed: 0,
+          earnedStars: 3,
+          isTimeExpired: false,
+        });
+        assert.equal(tampered.valid, false, 'impossible score/time combination must be rejected');
+        rejectedTampering++;
+      }
+    }
+
+    const txId = `reward-${playerId}-0001`;
+    const granted = validateAndApplyRewardTransaction(
+      save,
+      {
+        status: 'completed',
+        placement: 'success_pulse_points',
+        providerName: 'test-adapter',
+        transactionId: txId,
+      },
+      { nowMs: 1_800_000_000_000 + player, today: '2026-12-10', config: { cooldownMs: 0 } },
+    );
+    assert.equal(granted.accepted, true, `completed ad should grant once for ${playerId}`);
+    assert.equal(granted.nextSave.pulsePoints, save.pulsePoints + 50);
+    grantedRewards++;
+    save = granted.nextSave;
+
+    const duplicate = validateAndApplyRewardTransaction(
+      save,
+      {
+        status: 'completed',
+        placement: 'success_pulse_points',
+        providerName: 'test-adapter',
+        transactionId: txId,
+      },
+      { nowMs: 1_800_000_000_100 + player, today: '2026-12-10', config: { cooldownMs: 0 } },
+    );
+    assert.equal(duplicate.accepted, false, 'duplicate ad transaction must not grant twice');
+    assert.equal(duplicate.reasonCode, 'DUPLICATE_TRANSACTION');
+    rejectedDuplicateRewards++;
+
+    const skipped = validateAndApplyRewardTransaction(
+      save,
+      {
+        status: 'skipped',
+        placement: 'hint_tokens',
+        providerName: 'test-adapter',
+        transactionId: `skip-${playerId}`,
+      },
+      { nowMs: 1_800_000_000_200 + player, today: '2026-12-10', config: { cooldownMs: 0 } },
+    );
+    assert.equal(skipped.accepted, false, 'skipped ad must not grant rewards');
+    assert.equal(skipped.nextSave.hintTokens, save.hintTokens);
+  }
+
+  assert.equal(acceptedWins, PLAYERS * modes.length * tiers.length);
+  assert.equal(acceptedTimeouts, PLAYERS * modes.length * tiers.length);
+  assert.equal(rejectedTampering, PLAYERS * modes.length * tiers.length);
+  assert.equal(grantedRewards, PLAYERS);
+  assert.equal(rejectedDuplicateRewards, PLAYERS);
+  console.log(JSON.stringify({
+    players: PLAYERS,
+    validatedWins: acceptedWins,
+    validatedTimeouts,
+    rejectedTamperedScores: rejectedTampering,
+    grantedAdRewards: grantedRewards,
+    duplicateRewardsBlocked: rejectedDuplicateRewards,
+    result: 'PASS',
+  }, null, 2));
+});
