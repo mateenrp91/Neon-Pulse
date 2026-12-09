@@ -1,0 +1,112 @@
+[
+  {
+    "id": "nima",
+    "platform": "android",
+    "profile": "Persian-speaking first-time casual player, age 24, unfamiliar with number puzzle games, prefers simple instructions and clear feedback.",
+    "goal": "Start Nomora without help, understand the home screen, play Neon Number Rush from start to finish, understand scoring and decide whether to play another round.",
+    "locale": "fa-IR",
+    "geo": [
+      35.6892,
+      51.389
+    ],
+    "device": {
+      "name": "Pixel 6 Android 14 Persian RTL",
+      "profile": "pixel_6",
+      "android_api": 34,
+      "font_scale": 1,
+      "theme": "dark"
+    }
+  },
+  {
+    "id": "darya",
+    "platform": "android",
+    "profile": "Persian-speaking memory-game fan, age 27, patient and observant, notices unfair or unclear rules.",
+    "goal": "Find and play Shadow Memory Grid. Check instructions, memorization timing, input feedback, difficulty changes and whether the mode feels fair and replayable.",
+    "locale": "fa-IR",
+    "geo": [
+      35.6892,
+      51.389
+    ],
+    "device": {
+      "name": "Pixel 7 Android 14 Persian RTL",
+      "profile": "pixel_7",
+      "android_api": 34,
+      "font_scale": 1,
+      "theme": "dark"
+    }
+  },
+  {
+    "id": "arman",
+    "platform": "android",
+    "profile": "Competitive fast player, age 20, taps quickly, dislikes slow menus and unclear penalties.",
+    "goal": "Find and play Sudden Death. Try to progress through multiple rounds, test timer and failure states, and judge whether the challenge is exciting rather than frustrating.",
+    "locale": "fa-IR",
+    "geo": [
+      35.6892,
+      51.389
+    ],
+    "device": {
+      "name": "Pixel 7 Android 14",
+      "profile": "pixel_7",
+      "android_api": 34,
+      "font_scale": 1,
+      "theme": "dark"
+    }
+  },
+  {
+    "id": "roya",
+    "platform": "android",
+    "profile": "Persian-speaking player, age 31, sensitive to visual overload and prefers readable, calm interfaces.",
+    "goal": "Find and play Color Pulse. Check whether color and parity rules are understandable without relying on color alone, whether feedback is clear, and whether accessibility settings help.",
+    "locale": "fa-IR",
+    "geo": [
+      35.6892,
+      51.389
+    ],
+    "device": {
+      "name": "Pixel 6 Android 13 Persian RTL",
+      "profile": "pixel_6",
+      "android_api": 33,
+      "font_scale": 1.3,
+      "theme": "light",
+      "increase_contrast": true,
+      "reduce_motion": true
+    }
+  },
+  {
+    "id": "sina",
+    "platform": "android",
+    "profile": "Puzzle enthusiast, age 29, enjoys adapting to changing rules and looks for exploits.",
+    "goal": "Find and play Rule Switch. Try changing rules, identify ambiguous instructions, test edge cases, and judge whether the mode develops enough variety and strategic depth.",
+    "locale": "fa-IR",
+    "geo": [
+      35.6892,
+      51.389
+    ],
+    "device": {
+      "name": "Pixel 8 Android 15 Persian RTL",
+      "profile": "pixel_8",
+      "android_api": 35,
+      "font_scale": 1,
+      "theme": "dark"
+    }
+  },
+  {
+    "id": "ava",
+    "platform": "android",
+    "profile": "English-speaking mobile gamer, age 26, impatient but experienced, judges polish and replay value.",
+    "goal": "Explore Nomora in English, play any two modes, inspect progression and statistics, and give an honest review of onboarding, visual polish, replay motivation and what would stop you recommending it.",
+    "locale": "en-US",
+    "geo": [
+      37.7749,
+      -122.4194
+    ],
+    "device": {
+      "name": "Pixel 7 Android 14 English",
+      "profile": "pixel_7",
+      "android_api": 34,
+      "font_scale": 1,
+      "theme": "dark"
+    }
+  }
+]
