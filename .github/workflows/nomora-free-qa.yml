@@ -47,9 +47,6 @@ jobs:
       - uses: actions/setup-java@v4
         with: {distribution: temurin, java-version: '17'}
       - uses: gradle/actions/setup-gradle@v4
-      - uses: bash
-        if: false
-        run: echo unused
       - name: Build debug APK
         run: bash scripts/build/android.sh . capacitor
       - uses: actions/upload-artifact@v4
@@ -70,8 +67,6 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with: {name: nomora-free-debug-apk}
-      - name: Install smoke-test dependencies
-        run: python3 -m pip install --quiet
       - name: Run deterministic UI exploration on emulator
         uses: reactivecircus/android-emulator-runner@v2
         env:
