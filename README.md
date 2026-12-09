@@ -65,3 +65,8 @@ The core single-player game, progress, settings and local scores work on-device.
 
 - Do not commit private signing keys, service-account files, database passwords or API secrets.
 - The generated debug APK is intended for device testing. A production release should use a private upload keystore and a separately configured signing workflow.
+
+
+## Pre-release AI game testing
+
+See [docs/NOMORA_QA.md](docs/NOMORA_QA.md) for the Nomora Android AI playtesting workflow, setup secrets, report collection and limitations.
