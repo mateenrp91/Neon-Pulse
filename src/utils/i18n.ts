@@ -235,7 +235,7 @@ export const TRANSLATIONS = {
       number_rush: {
         title: 'شتاب اعداد نئون',
         short: 'اسکن بصری و سرعت',
-        desc: 'اعداد را به‌ترتیب پیدا کنید.'
+        desc: 'اعداد را به‌ترتیب از ۱ تا ۱۲ پیدا کنید.'
       },
       shadow_memory: {
         title: 'شبکه حافظه سایه',
