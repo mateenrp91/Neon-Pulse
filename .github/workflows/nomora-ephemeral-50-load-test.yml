@@ -1,0 +1,87 @@
+name: Nomora ephemeral 50-user load test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  load-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: nomora_test
+          POSTGRES_PASSWORD: nomora_test_only
+          POSTGRES_DB: nomora_loadtest
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U nomora_test -d nomora_loadtest"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    env:
+      NODE_ENV: production
+      PORT: 3000
+      SQL_HOST: 127.0.0.1
+      SQL_USER: nomora_test
+      SQL_PASSWORD: nomora_test_only
+      SQL_ADMIN_USER: nomora_test
+      SQL_ADMIN_PASSWORD: nomora_test_only
+      SQL_DB_NAME: nomora_loadtest
+      FIREBASE_PROJECT_ID: nomora-loadtest-only
+      ADMIN_EMAILS: qa-admin@example.invalid
+      ALLOWED_ORIGINS: http://localhost
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci --legacy-peer-deps
+      - name: Create isolated test database schema
+        run: npx drizzle-kit push --config=src/db/drizzle.config.ts --force
+      - name: Build API server
+        run: npm run build:server
+      - name: Start API server
+        run: |
+          npm run start > "$RUNNER_TEMP/nomora-server.log" 2>&1 &
+          echo $! > "$RUNNER_TEMP/nomora-server.pid"
+      - name: Wait for API and database
+        run: |
+          for attempt in $(seq 1 60); do
+            code=$(curl -sS -o "$RUNNER_TEMP/health.json" -w '%{http_code}' http://127.0.0.1:3000/api/health || true)
+            if [ "$code" = "200" ]; then
+              cat "$RUNNER_TEMP/health.json"
+              exit 0
+            fi
+            sleep 2
+          done
+          cat "$RUNNER_TEMP/nomora-server.log"
+          echo "::error::Nomora API did not become healthy"
+          exit 1
+      - name: Set up k6
+        uses: grafana/setup-k6-action@v1
+      - name: Run 50 virtual-user test
+        env:
+          BASE_URL: http://127.0.0.1:3000
+          MAX_VUS: "50"
+        run: |
+          set -o pipefail
+          mkdir -p "$RUNNER_TEMP/k6"
+          k6 run --summary-export="$RUNNER_TEMP/k6/summary.json" tests/load/nomora-api.js | tee "$RUNNER_TEMP/k6/k6-output.txt"
+      - name: Upload test report and server log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nomora-50-user-load-report
+          path: |
+            ${{ runner.temp }}/k6/
+            ${{ runner.temp }}/nomora-server.log
+          if-no-files-found: warn
+          retention-days: 14
