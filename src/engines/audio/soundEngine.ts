@@ -507,17 +507,11 @@ class SoundEngine {
     );
   }
 
-  private resolveTrack(mode: GameMode | 'menu'): TrackId {
-    if (this.focusSettings.enabled || this.audioSettings.musicTheme === 'focus') {
-      return 'focus';
-    }
-    if (this.audioSettings.musicTheme === 'ambient') {
-      return 'ambient_chill';
-    }
-    if (this.audioSettings.musicTheme === 'energetic') {
-      return mode === 'menu' ? 'number_rush' : mode;
-    }
-    return mode;
+  private resolveTrack(_mode: GameMode | 'menu'): TrackId {
+    // Use a single gentle ambient soundtrack instead of repetitive arcade synths.
+    return this.focusSettings.enabled || this.audioSettings.musicTheme === 'focus'
+      ? 'focus'
+      : 'ambient_chill';
   }
 
   private applyVolumes() {
@@ -535,8 +529,9 @@ class SoundEngine {
         ? this.audioSettings.menuMusicVolume
         : this.audioSettings.gameplayMusicVolume;
 
+    // Keep background music atmospheric and unobtrusive on phone speakers.
     const musicVol = this.isMusicAllowed()
-      ? this.audioSettings.musicVolume * channelScale * 0.65
+      ? this.audioSettings.musicVolume * channelScale * 0.22
       : 0;
 
     const sfxVol = this.isSfxAllowed() ? this.audioSettings.sfxVolume * 0.85 : 0;

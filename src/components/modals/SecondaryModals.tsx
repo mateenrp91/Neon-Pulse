@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import {
   BarChart3,
   CheckCircle2,
-  Cloud,
   EyeOff,
   Flame,
   Gauge,
@@ -59,7 +58,6 @@ interface SettingsModalProps {
   onUpdate: (patch: Partial<UserGameSave>) => void;
   onResetAll: () => void;
   onDeleteAccount?: () => Promise<void> | void;
-  onOpenAccountSync?: () => void;
   onOpenAbout?: () => void;
   onOpenPrivacy?: () => void;
   onClose: () => void;
@@ -92,7 +90,6 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
   onUpdate,
   onResetAll,
   onDeleteAccount,
-  onOpenAccountSync,
   onOpenAbout,
   onOpenPrivacy,
   onClose,
@@ -520,65 +517,13 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
           </label>
         </div>
 
-        {/* Account Cloud Sync, Privacy Consent & App Info */}
+        {/* Local-only storage and app information */}
         <div className="game-subcard p-4 space-y-3">
-          <div className="text-xs font-bold text-slate-900 dark:text-white flex items-center gap-2">
-            <Cloud className="w-4 h-4 text-cyan-600 dark:text-[#00FFD1]" />
-            <span>
-              {isFa
-                ? 'حساب ابری، حریم خصوصی و اطلاعات برنامه'
-                : 'Cloud Sync, Privacy & App Info'}
-            </span>
-          </div>
-
-          <label className="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs text-slate-800 dark:text-slate-200 min-h-[44px] cursor-pointer">
-            <span className="flex items-center gap-2">
-              <BarChart3 className="w-4 h-4 text-cyan-600 dark:text-[#00FFD1] shrink-0" />
-              <span>{copy.analyticsConsentLabel}</span>
-            </span>
-            <input
-              type="checkbox"
-              checked={save.analyticsConsent === true}
-              onChange={(e) => onUpdate({ analyticsConsent: e.target.checked })}
-            />
-          </label>
-
+          <div className="text-xs font-bold text-slate-900 dark:text-white">{isFa ? 'ذخیره‌سازی محلی' : 'Local-only storage'}</div>
+          <p className="text-xs leading-6 text-slate-600 dark:text-slate-300">{isFa ? 'پیشرفت، امتیازها و رکوردهای بازی فقط روی همین گوشی ذخیره می‌شوند. ورود با گوگل، همگام‌سازی ابری و آمار آنلاین غیرفعال است.' : 'Progress, scores and records are stored only on this device. Google sign-in, cloud sync and online statistics are disabled.'}</p>
           <div className="flex flex-wrap gap-2">
-            {onOpenAccountSync && (
-              <button
-                type="button"
-                onClick={() => {
-                  onClose();
-                  onOpenAccountSync();
-                }}
-                className="min-h-[44px] px-3.5 py-2 rounded-xl border border-cyan-500/50 bg-cyan-500/10 text-cyan-800 dark:text-[#00FFD1] text-xs font-bold inline-flex items-center gap-1.5"
-              >
-                <Cloud className="w-3.5 h-3.5" />
-                <span>{copy.accountSync}</span>
-              </button>
-            )}
-
-            {onOpenAbout && (
-              <button
-                type="button"
-                onClick={onOpenAbout}
-                className="min-h-[44px] px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 text-xs font-bold inline-flex items-center gap-1.5"
-              >
-                <Info className="w-3.5 h-3.5" />
-                <span>{copy.aboutGame}</span>
-              </button>
-            )}
-
-            {onOpenPrivacy && (
-              <button
-                type="button"
-                onClick={onOpenPrivacy}
-                className="min-h-[44px] px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 text-xs font-bold inline-flex items-center gap-1.5"
-              >
-                <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 dark:text-[#2EF8A0]" />
-                <span>{copy.privacyPolicy}</span>
-              </button>
-            )}
+            {onOpenAbout && <button type="button" onClick={onOpenAbout} className="min-h-[44px] px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-bold">{copy.aboutGame}</button>}
+            {onOpenPrivacy && <button type="button" onClick={onOpenPrivacy} className="min-h-[44px] px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-bold">{copy.privacyPolicy}</button>}
           </div>
         </div>
 
@@ -587,8 +532,8 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="text-xs text-slate-600 dark:text-slate-400">
               {isFa
-                ? 'پیشرفت شما روی دستگاه ذخیره می‌شود و در صورت اتصال حساب با سرور همگام می‌گردد.'
-                : 'Progress saves locally and optionally syncs with your cloud profile.'}
+                ? 'پیشرفت و رکوردها فقط روی همین دستگاه ذخیره می‌شوند.'
+                : 'Progress and records are saved only on this device.'}
             </span>
 
             {!confirmReset ? (
@@ -628,7 +573,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
               <span className="text-[11px] text-rose-700 dark:text-rose-400 font-semibold">
                 {isFa
                   ? 'حذف دائمی پروفایل ابری و تمام رکوردهای ثبت‌شده'
-                  : 'Permanently delete cloud profile and all local records'}
+                  : 'حذف تمام اطلاعات ذخیره‌شده روی همین دستگاه'}
               </span>
               {!confirmDeleteAccount ? (
                 <button

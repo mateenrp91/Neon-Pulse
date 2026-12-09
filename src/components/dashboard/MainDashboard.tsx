@@ -7,7 +7,6 @@ import {
   Bomb,
   Brain,
   ChevronRight,
-  Cloud,
   Flame,
   Gauge,
   HelpCircle,
@@ -75,7 +74,6 @@ interface MainDashboardProps {
   onToggleMute: () => void;
   onOpenStartScreen?: () => void;
   onOpenAvatarProfile: () => void;
-  onOpenAccountSync: () => void;
   onOpenAdminDashboard?: () => void;
   onOpenModeHelp: (mode: GameMode) => void;
   onOpenMissions: () => void;
@@ -182,7 +180,6 @@ export const MainDashboard: React.FC<MainDashboardProps> = ({
   onToggleMute,
   onOpenStartScreen,
   onOpenAvatarProfile,
-  onOpenAccountSync,
   onOpenAdminDashboard,
   onOpenModeHelp,
   onOpenMissions,
@@ -314,7 +311,7 @@ export const MainDashboard: React.FC<MainDashboardProps> = ({
   const ringDashOffset = ringCircumference * (1 - xpPct / 100);
 
   return (
-    <div className="min-h-[100dvh] w-full overflow-x-hidden flex flex-col items-center justify-between pt-safe animate-stage-enter">
+    <div className="min-h-[100dvh] h-auto w-full overflow-x-hidden overflow-y-visible flex flex-col items-center justify-start pt-safe pb-safe animate-stage-enter">
       {/* Top Arcade Header */}
       <header className="w-full max-w-5xl px-4 sm:px-6 pt-3 sm:pt-4 flex items-center justify-between gap-2.5">
         <button
@@ -353,29 +350,6 @@ export const MainDashboard: React.FC<MainDashboardProps> = ({
               <span className="hidden md:inline">{isFa ? 'پنل ادمین' : 'Admin'}</span>
             </button>
           )}
-
-          <button
-            type="button"
-            onClick={() => handleNav(onOpenAccountSync)}
-            aria-label={copy.accountSync}
-            title={copy.accountSync}
-            className={`game-panel h-11 px-3 flex items-center justify-center gap-1.5 font-display text-xs font-extrabold transition-all whitespace-nowrap ${
-              save.profile.accountMode !== 'guest'
-                ? 'border-emerald-500/60 text-emerald-700 dark:text-[#2EF8A0]'
-                : 'border-cyan-500/45 text-cyan-800 dark:text-[#00FFD1]'
-            }`}
-          >
-            <Cloud className="w-4 h-4 shrink-0" />
-            <span className="hidden sm:inline">
-              {save.profile.accountMode === 'linked'
-                ? isFa
-                  ? 'ابری متصل'
-                  : 'Synced'
-                : isFa
-                  ? 'حساب کاربری'
-                  : 'Account'}
-            </span>
-          </button>
 
           {onToggleAppearance && (
             <button
@@ -1148,8 +1122,8 @@ export const MainDashboard: React.FC<MainDashboardProps> = ({
             onClick={() => handleNav(onOpenLeaderboard)}
             className="min-h-[48px] px-1 py-1.5 rounded-xl flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold text-amber-700 dark:text-amber-300 hover:bg-amber-500/10 transition-colors"
           >
-            <Trophy className="w-4 h-4 shrink-0" />
-            <span className="truncate max-w-full">{copy.ranks}</span>
+            <BarChart3 className="w-4 h-4 shrink-0" />
+            <span className="truncate max-w-full">{isFa ? "آمار من" : "My Stats"}</span>
           </button>
 
           <button

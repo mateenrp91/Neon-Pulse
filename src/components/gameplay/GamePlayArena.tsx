@@ -1401,7 +1401,7 @@ export const GamePlayArena: React.FC<GamePlayArenaProps> = ({
 
   return (
     <div
-      className={`h-[100dvh] w-full overflow-hidden overscroll-none touch-none pt-safe pb-safe flex flex-col items-center justify-between px-3 sm:px-6 py-2.5 sm:py-4 select-none relative ${
+      className={`min-h-[100dvh] h-auto w-full overflow-x-hidden overflow-y-auto overscroll-y-auto touch-pan-y pt-safe pb-safe flex flex-col items-center justify-start gap-3 px-3 sm:px-6 py-2.5 sm:py-4 select-none relative ${
         bombExploded && !reducedMotion ? 'animate-bomb-shake' : ''
       }`}
     >
@@ -1726,23 +1726,6 @@ export const GamePlayArena: React.FC<GamePlayArenaProps> = ({
           ref={boardContainerRef}
           className={`relative w-full max-w-[min(92vw,56dvh,510px)] aspect-square rounded-3xl border-2 overflow-hidden transition-colors duration-200 ${boardFrameStyle}`}
         >
-          {/* Crisp Arcade Corner Framing Ticks */}
-          {!save.focusMode.enabled && (
-            <svg
-              viewBox="0 0 100 100"
-              aria-hidden="true"
-              className="absolute inset-0 w-full h-full pointer-events-none z-0 opacity-45"
-            >
-              <path
-                d="M3 10 V3 H10 M90 3 H97 V10 M3 90 V97 H10 M90 97 H97 V90"
-                fill="none"
-                stroke="#00FFD1"
-                strokeWidth="0.8"
-                strokeLinecap="round"
-              />
-            </svg>
-          )}
-
           <ParticleBurstOverlay
             bursts={bursts}
             disabled={save.focusMode.enabled || reducedMotion}

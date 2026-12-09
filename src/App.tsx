@@ -1,7 +1,4 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { onAuthStateChanged } from 'firebase/auth';
-import { LogOut, ShieldCheck } from 'lucide-react';
-import { auth } from './lib/firebase';
 import {
   AvatarConfig,
   DifficultyPlayMode,
@@ -36,19 +33,7 @@ import { soundEngine } from './engines/audio/soundEngine';
 import { RewardValidationOutcome } from './engines/ads/rewardedAdEngine';
 import {
   DEFAULT_PROGRESSION_CONFIG,
-  setActiveProgressionConfig,
 } from './engines/progression/stageGroupEngine';
-import {
-  deleteAccountRemote,
-  fetchProgressionConfig,
-} from './services/api/apiClient';
-import {
-  flushPendingRuns,
-  refreshFirebaseTokenInMemory,
-  signOutCloudAccount,
-  submitCompletedRunWithQueue,
-  syncSaveToCloud,
-} from './services/sync/cloudSyncService';
 import { analyticsClient } from './services/analytics/analyticsClient';
 import {
   configureNativeStatusBar,
@@ -69,9 +54,6 @@ import {
 } from './components/screens/AboutPrivacyModals';
 import { RewardedAdModal } from './components/ads/RewardedAdModal';
 import { ModeTutorialModal } from './components/modals/ModeTutorialModal';
-import { WeeklyLeaderboardModal } from './components/modals/WeeklyLeaderboardModal';
-import { AccountSyncModal } from './components/modals/AccountSyncModal';
-import { AdminDashboard } from './components/admin/AdminDashboard';
 import {
   AchievementsModal,
   GameSetupModal,
@@ -122,7 +104,6 @@ export function App() {
   const [save, setSave] = useState<UserGameSave>(() => loadSave());
   const [progressionConfig, setProgressionConfig] =
     useState<ProgressionConfigData>(DEFAULT_PROGRESSION_CONFIG);
-  const [isAdmin, setIsAdmin] = useState(false);
 
   const [showStartScreen, setShowStartScreen] = useState(true);
   const [initialStageView, setInitialStageView] = useState<{
@@ -144,8 +125,6 @@ export function App() {
   const [showMissionsModal, setShowMissionsModal] = useState(false);
   const [showAchievementsModal, setShowAchievementsModal] = useState(false);
   const [showLeaderboardModal, setShowLeaderboardModal] = useState(false);
-  const [showAccountSyncModal, setShowAccountSyncModal] = useState(false);
-  const [showAdminDashboard, setShowAdminDashboard] = useState(false);
   const [showSettingsModal, setShowSettingsModal] = useState(false);
   const [showAboutModal, setShowAboutModal] = useState(false);
   const [showPrivacyModal, setShowPrivacyModal] = useState(false);
@@ -159,7 +138,7 @@ export function App() {
   useEffect(() => {
     analyticsClient.configure({
       anonPlayerId: save.profile.anonPlayerId,
-      analyticsConsent: save.analyticsConsent,
+      analyticsConsent: false,
     });
     if (
       save.analyticsConsent === true &&
@@ -182,16 +161,6 @@ export function App() {
     });
     analyticsClient.startLifecycle();
 
-    void fetchProgressionConfig()
-      .then((cfg) => {
-        if (!active) return;
-        setActiveProgressionConfig(cfg);
-        setProgressionConfig(cfg);
-      })
-      .catch(() => {
-        // Fallback smoothly to DEFAULT_PROGRESSION_CONFIG offline
-      });
-
     let splashHidden = false;
     const ensureSplashHidden = async () => {
       if (splashHidden) return;
@@ -207,15 +176,6 @@ export function App() {
         if (!active) return;
         setSave(hydrated);
         await ensureSplashHidden();
-        void flushPendingRuns();
-        try {
-          const synced = await syncSaveToCloud(hydrated);
-          if (active && synced !== hydrated) {
-            setSave(synced);
-          }
-        } catch {
-          // Offline mode stays purely local
-        }
       })
       .catch(async () => {
         await ensureSplashHidden();
@@ -225,33 +185,9 @@ export function App() {
         void ensureSplashHidden();
       });
 
-    const unsubAuth = onAuthStateChanged(auth, async (user) => {
-      if (!active) return;
-      if (!user) {
-        setIsAdmin(false);
-        return;
-      }
-      const info = await refreshFirebaseTokenInMemory();
-      if (active) {
-        setIsAdmin(info.role === 'admin');
-      }
-    });
-
-    const handleOnline = () => {
-      void flushPendingRuns();
-      void syncSaveToCloud(lifecycleRef.current.save).then((synced) => {
-        if (active && synced !== lifecycleRef.current.save) {
-          setSave(synced);
-        }
-      });
-    };
-    window.addEventListener('online', handleOnline);
-
     return () => {
       active = false;
       clearTimeout(splashFallbackTimer);
-      unsubAuth();
-      window.removeEventListener('online', handleOnline);
       analyticsClient.stopLifecycle();
     };
     // Run once on initial boot
@@ -321,8 +257,6 @@ export function App() {
     showMissionsModal,
     showAchievementsModal,
     showLeaderboardModal,
-    showAccountSyncModal,
-    showAdminDashboard,
     showSettingsModal,
     showAboutModal,
     showPrivacyModal,
@@ -369,12 +303,6 @@ export function App() {
           persistSave(synced);
           setSave(synced);
         }
-        void flushPendingRuns();
-        void syncSaveToCloud(synced).then((cloudSave) => {
-          if (cloudSave !== synced) {
-            setSave(cloudSave);
-          }
-        });
       },
       onBackButton: () => {
         const s = lifecycleRef.current;
@@ -384,10 +312,6 @@ export function App() {
           setShowExitAppConfirm(false);
         } else if (s.tutorialModal) {
           setTutorialModal(null);
-        } else if (s.showAdminDashboard) {
-          setShowAdminDashboard(false);
-        } else if (s.showAccountSyncModal) {
-          setShowAccountSyncModal(false);
         } else if (s.showAboutModal) {
           setShowAboutModal(false);
         } else if (s.showPrivacyModal) {
@@ -619,12 +543,6 @@ export function App() {
       },
     });
 
-    void submitCompletedRunWithQueue(finalizedSave, enrichedResult);
-    void syncSaveToCloud(finalizedSave).then((cloudSave) => {
-      if (cloudSave !== finalizedSave) {
-        setSave(cloudSave);
-      }
-    });
   };
 
   const handleRetryStage = () => {
@@ -716,11 +634,6 @@ export function App() {
             }
           : prev
       );
-      void syncSaveToCloud(outcome.nextSave).then((cloudSave) => {
-        if (cloudSave !== outcome.nextSave) {
-          setSave(cloudSave);
-        }
-      });
     } else if (
       outcome.accepted &&
       outcome.placement === 'failure_continue' &&
@@ -747,19 +660,9 @@ export function App() {
     }
   };
 
-  const handleDeleteAccount = async () => {
-    try {
-      await deleteAccountRemote(save.profile.anonPlayerId);
-    } catch {
-      // Proceed cleanly with local wipe if offline
-    }
-    const afterSignOut = await signOutCloudAccount(save);
-    void afterSignOut;
+  const handleDeleteAccount = () => {
     const fresh = resetAllData();
     setSave(fresh);
-    setIsAdmin(false);
-    setShowAdminDashboard(false);
-    setShowAccountSyncModal(false);
     setShowSettingsModal(false);
     setShowPrivacyModal(false);
     setActiveSession(null);
@@ -870,7 +773,6 @@ export function App() {
           save={save}
           progressionConfig={progressionConfig}
           initialStageView={initialStageView}
-          isAdmin={isAdmin}
           onSelectMode={(mode) => {
             analyticsClient.track('mode_selected', { mode });
             setSetupMode(mode);
@@ -887,10 +789,6 @@ export function App() {
           onToggleMute={toggleMute}
           onOpenStartScreen={() => setShowStartScreen(true)}
           onOpenAvatarProfile={() => setShowAvatarModal(true)}
-          onOpenAccountSync={() => setShowAccountSyncModal(true)}
-          onOpenAdminDashboard={
-            isAdmin ? () => setShowAdminDashboard(true) : undefined
-          }
           onOpenModeHelp={(mode) => openModeHelp(mode)}
           onOpenMissions={() => setShowMissionsModal(true)}
           onOpenAchievements={() => setShowAchievementsModal(true)}
@@ -1014,41 +912,12 @@ export function App() {
         />
       )}
 
-      {showAccountSyncModal && (
-        <AccountSyncModal
-          save={save}
-          isAdmin={isAdmin}
-          onSaveChange={(next) => setSave(next)}
-          onAdminDetected={(flag) => setIsAdmin(flag)}
-          onOpenAdminDashboard={() => {
-            setShowAccountSyncModal(false);
-            if (isAdmin) setShowAdminDashboard(true);
-          }}
-          onClose={() => setShowAccountSyncModal(false)}
-        />
-      )}
-
-      {showAdminDashboard && isAdmin && (
-        <AdminDashboard
-          language={save.language}
-          onConfigUpdated={(cfg) => {
-            setActiveProgressionConfig(cfg);
-            setProgressionConfig(cfg);
-          }}
-          onClose={() => setShowAdminDashboard(false)}
-        />
-      )}
-
       {showSettingsModal && (
         <SettingsModal
           save={save}
           onUpdate={updateSave}
           onResetAll={() => setSave(resetAllData())}
           onDeleteAccount={handleDeleteAccount}
-          onOpenAccountSync={() => {
-            setShowSettingsModal(false);
-            setShowAccountSyncModal(true);
-          }}
           onOpenAbout={() => setShowAboutModal(true)}
           onOpenPrivacy={() => setShowPrivacyModal(true)}
           onClose={() => setShowSettingsModal(false)}
@@ -1065,10 +934,7 @@ export function App() {
       {showPrivacyModal && (
         <PrivacyPolicyModal
           language={save.language}
-          analyticsConsent={save.analyticsConsent}
-          onToggleAnalyticsConsent={(enabled) =>
-            updateSave({ analyticsConsent: enabled })
-          }
+          analyticsConsent={false}
           onDeleteAccount={handleDeleteAccount}
           onClose={() => setShowPrivacyModal(false)}
         />

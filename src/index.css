@@ -127,7 +127,7 @@
     font-family: var(--font-primary);
     touch-action: manipulation;
     -webkit-tap-highlight-color: transparent;
-    overscroll-behavior-y: contain;
+    overscroll-behavior-y: auto;
     overflow-x: hidden;
   }
 }
@@ -352,3 +352,7 @@ body[data-reduced-motion="true"] .animate-bounce {
 body[data-reduced-motion="true"] .arcade-cta-sheen::after {
   display: none !important;
 }
+
+/* Mobile WebView: keep long screens scrollable instead of clipping at viewport height. */
+html, body, #root { min-height: 100%; height: auto; }
+body { overflow-y: auto; -webkit-overflow-scrolling: touch; }
