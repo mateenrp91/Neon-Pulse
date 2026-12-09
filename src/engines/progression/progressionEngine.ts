@@ -21,8 +21,8 @@ export const RANK_TITLES: Array<{
 
 export const MAX_PLAYER_LEVEL = 1000;
 export const TOTAL_CORE_STAGES = 5 * 3 * 360;
-export const XP_PER_LEVEL = MAX_CAREER_XP / (MAX_PLAYER_LEVEL - 1);
 export const MAX_CAREER_XP = TOTAL_CORE_STAGES * 100;
+export const XP_PER_LEVEL = MAX_CAREER_XP / (MAX_PLAYER_LEVEL - 1);
 
 export function xpForFirstClear(tier: 'easy' | 'medium' | 'hard'): number {
   return tier === 'easy' ? 90 : tier === 'medium' ? 100 : 110;
