@@ -6,6 +6,9 @@
 name: Nomora AI testers
 
 on:
+  push:
+    branches:
+      - qa/nomora-50-ai-testers
   workflow_dispatch:
     inputs:
       android_personas:
