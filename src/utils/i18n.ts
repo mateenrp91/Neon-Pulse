@@ -9,8 +9,8 @@ import {
 
 export const TRANSLATIONS = {
   en: {
-    appTitle: 'NEON PULSE',
-    appSubtitle: 'Neon Reflex, Focus & Weekly Arcade Challenge',
+    appTitle: 'NOMORA',
+    appSubtitle: 'A new way to train attention, memory and quick thinking.',
     focusMode: 'Focus Mode',
     standardMode: 'Standard Neon',
     focusHint: 'Calm colors, minimal motion & simplified HUD',
@@ -67,7 +67,7 @@ export const TRANSLATIONS = {
     switchErrors: 'Switch Errors',
     avgResponse: 'Avg Speed',
     localLeaderboardNote:
-      'Plays offline locally with optional cloud sync and weekly leaderboard rankings.',
+      'Nomora offers short, game-based exercises for attention, working memory and response control. It may be used as a supplementary focus activity by people with ADHD, but it is not a diagnostic or treatment tool.',
     aboutGame: 'About Game',
     privacyPolicy: 'Privacy Policy',
     startScreenCta: 'Enter Game',
@@ -89,7 +89,7 @@ export const TRANSLATIONS = {
     alreadyCompletedReplayNotice:
       'Stage already cleared earlier — star upgrades or personal bests still count.',
     speeds: {
-      relaxed: 'Relaxed (Smooth)',
+      relaxed: 'Gentle Pace',
       balanced: 'Balanced',
       fast: 'Fast Arcade',
     } as Record<GameSpeedPreset, string>,
@@ -147,8 +147,8 @@ export const TRANSLATIONS = {
     } as Record<GridLayoutShape, string>,
   },
   fa: {
-    appTitle: 'نئون پالس',
-    appSubtitle: 'بازی سرعت، تمرکز و رقابت هفتگی نئون',
+    appTitle: 'نومورا',
+    appSubtitle: 'تجربه‌ای تازه برای تمرین توجه، حافظه و تصمیم‌گیری سریع',
     focusMode: 'حالت آرام',
     standardMode: 'حالت نئون کامل',
     focusHint: 'رنگ‌های ملایم، کاهش حرکت و رابط ساده‌شده',
@@ -205,7 +205,7 @@ export const TRANSLATIONS = {
     switchErrors: 'خطای تغییر قانون',
     avgResponse: 'سرعت میانگین',
     localLeaderboardNote:
-      'بازی آفلاین روی دستگاه به‌همراه همگام‌سازی اختیاری ابری و جدول رتبه‌بندی هفتگی.',
+      'نومورا مجموعه‌ای از تمرین‌های بازی‌محور و کوتاه برای توجه، حافظه کاری و کنترل پاسخ ارائه می‌کند. این تمرین‌ها می‌توانند فعالیتی مکمل برای تمرین مهارت‌های شناختی افراد دارای ADHD باشند؛ اما ابزار تشخیص یا درمان نیستند و جایگزین ارزیابی و درمان تخصصی نمی‌شوند.',
     aboutGame: 'درباره بازی',
     privacyPolicy: 'سیاست حریم خصوصی',
     startScreenCta: 'ورود به بازی',
@@ -227,7 +227,7 @@ export const TRANSLATIONS = {
     alreadyCompletedReplayNotice:
       'این مرحله قبلاً تکمیل شده؛ تنها ارتقای ستاره یا ثبت رکورد جدید اعمال می‌شود.',
     speeds: {
-      relaxed: 'آرام و روان',
+      relaxed: 'ملایم',
       balanced: 'متعادل',
       fast: 'سریع آرکید',
     } as Record<GameSpeedPreset, string>,

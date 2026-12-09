@@ -54,7 +54,7 @@ export const AvatarDisplay: React.FC<AvatarDisplayProps> = ({
 
   return (
     <div
-      className={`relative inline-flex items-center justify-center shrink-0 overflow-hidden bg-slate-950 select-none ${
+      className={`relative inline-flex items-center justify-center shrink-0 overflow-hidden bg-slate-950 select-none ring-1 ring-white/10 ${
         config.frame === 'diamond' ? 'rounded-xl' : 'rounded-2xl'
       } ${className}`}
       style={{
@@ -64,7 +64,7 @@ export const AvatarDisplay: React.FC<AvatarDisplayProps> = ({
         boxShadow:
           reducedMotion || config.frame === 'clean'
             ? undefined
-            : `0 0 18px ${frameStroke}55, inset 0 0 10px ${primary}33`,
+            : `0 0 22px ${frameStroke}88, 0 0 42px ${secondary}33, inset 0 0 16px ${primary}44`,
       }}
     >
       {/* Bespoke Neon Game Hero Illustration with Graceful SVG Fallback */}
@@ -74,7 +74,7 @@ export const AvatarDisplay: React.FC<AvatarDisplayProps> = ({
           alt={config.design}
           referrerPolicy="no-referrer"
           onError={() => setImgFailed(true)}
-          className="w-full h-full object-cover object-top scale-[1.04]"
+          className="w-full h-full object-cover object-top scale-[1.08] saturate-[1.18] contrast-[1.08]"
           draggable={false}
         />
       ) : (

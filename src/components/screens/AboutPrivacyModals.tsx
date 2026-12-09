@@ -1,12 +1,9 @@
 import React, { useState } from 'react';
 import {
-  Cloud,
   Info,
   Mail,
   ShieldCheck,
-  Smartphone,
   Sparkles,
-  Trash2,
   X,
 } from 'lucide-react';
 import { Language } from '../../types/game';
@@ -26,16 +23,9 @@ export const AboutGameModal: React.FC<{
         <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
           <div className="flex items-center gap-2.5">
             <Info className="w-5 h-5 text-cyan-600 dark:text-[#00FFD1]" />
-            <h2 className="font-display text-lg font-black text-slate-900 dark:text-white">
-              {copy.aboutGame}
-            </h2>
+            <h2 className="font-display text-lg font-black text-slate-900 dark:text-white">{copy.aboutGame}</h2>
           </div>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label={isFa ? 'بستن' : 'Close'}
-            className="w-11 h-11 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-700 dark:text-slate-200"
-          >
+          <button type="button" onClick={onClose} aria-label={isFa ? 'بستن' : 'Close'} className="w-11 h-11 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-700 dark:text-slate-200">
             <X className="w-4 h-4" />
           </button>
         </div>
@@ -43,73 +33,48 @@ export const AboutGameModal: React.FC<{
         <div className="space-y-4 text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
           <div className="game-subcard p-4 flex items-center justify-between gap-3">
             <div>
-              <div className="font-display font-black text-base text-slate-900 dark:text-white">
-                {copy.appTitle}
-              </div>
-              <div className="text-xs text-slate-600 dark:text-slate-400">
-                {isFa ? 'شتاب اعداد نئون · نسخه ۱.۰.۰' : 'Neon Pulse – Number Rush'}
-              </div>
+              <div className="font-display font-black text-xl tracking-wide text-slate-900 dark:text-white">{isFa ? 'نومورا' : 'NOMORA'}</div>
+              <div className="text-xs text-slate-600 dark:text-slate-400">{isFa ? 'بازی تمرکز، حافظه و واکنش' : 'Focus, Memory & Reflex Arcade'}</div>
             </div>
-            <div className="font-mono-num text-xs font-black text-cyan-700 dark:text-[#00FFD1] shrink-0">
-              {isFa ? `نسخه ${formatDigits('1.0.0', 'fa')}` : 'v1.0.0'}
-            </div>
+            <div className="font-mono-num text-xs font-black text-cyan-700 dark:text-[#00FFD1] shrink-0">{isFa ? `نسخه ${formatDigits('1.0.0', 'fa')}` : 'v1.0.0'}</div>
           </div>
 
-          <p>
-            {isFa
-              ? 'نئون پالس یک بازی تمرکز، سرعت واکنش و حافظه بصری تک‌نفره است که امکان بازی کاملاً آفلاین به‌همراه همگام‌سازی اختیاری ابری و جدول رتبه‌بندی هفتگی منصفانه را فراهم می‌کند.'
-              : 'Neon Pulse is an offline-first single-player reflex, focus, and working-memory arcade game with optional cloud sync and weekly leaderboard tournaments.'}
-          </p>
+          <p>{isFa
+            ? 'نومورا یک تجربه آرکید تک‌نفره برای تمرین توجه، حافظه کاری، سرعت پردازش و واکنش دقیق است. پنج سبک بازی متفاوت، بازیکن را با چالش‌هایی کوتاه و متنوع روبه‌رو می‌کند؛ از پیدا کردن ترتیب اعداد و به‌خاطر سپردن جایگاه‌ها تا تشخیص الگوها و سازگاری با تغییر قوانین.'
+            : 'Nomora is a single-player arcade experience built around attention, working memory, processing speed and accurate responses. Five distinct game modes offer short, varied challenges—from number sequencing and spatial recall to pattern recognition and adapting to changing rules.'}</p>
 
           <div className="game-subcard p-4 space-y-2">
-            <div className="font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-cyan-600 dark:text-[#00FFD1]" />
-              <span>{isFa ? 'ویژگی‌های اصلی بازی' : 'Key Features'}</span>
-            </div>
+            <div className="font-bold text-slate-900 dark:text-white flex items-center gap-2"><Sparkles className="w-4 h-4 text-cyan-600 dark:text-[#00FFD1]" /><span>{isFa ? 'در نومورا چه چیزی تمرین می‌شود؟' : 'What can you practise?'}</span></div>
             <ul className="space-y-1.5 list-disc list-inside text-xs text-slate-700 dark:text-slate-300">
-              <li>
-                {isFa
-                  ? '۵ حالت بازی مستقل: شتاب اعداد، حافظه سایه، مرگ ناگهانی، پالس رنگ و تغییر قانون'
-                  : '5 independent modes: Number Rush, Shadow Memory, Sudden Death, Color Pulse & Rule Switch'}
-              </li>
-              <li>
-                {isFa
-                  ? '۱۲ چیدمان هندسی متنوع با ۱۸ بسته ۲۰مرحله‌ای (۳۶۰ مرحله در هر سطح دشواری)'
-                  : '12 geometric layouts across 18 groups of 20 stages (360 stages per tier)'}
-              </li>
-              <li>
-                {isFa
-                  ? 'جدول رتبه‌بندی هفتگی (کلی و اختصاصی هر حالت) با بررسی ضدتقلب سروری'
-                  : 'Weekly online leaderboards (overall & per-mode) with server anti-cheat validation'}
-              </li>
-              <li>
-                {isFa
-                  ? 'بدون تبلیغات بنری یا اجباری؛ صرفاً تبلیغات جایزه‌دار اختیاری برای ادامه مرحله یا دریافت پالس پوینت'
-                  : 'Zero banner or forced interstitial ads — strictly optional rewarded ads'}
-              </li>
+              <li>{isFa ? 'توجه انتخابی و اسکن دیداری برای پیدا کردن هدف در میان محرک‌ها' : 'Selective attention and visual scanning to find targets among distractions.'}</li>
+              <li>{isFa ? 'حافظه کاری و یادآوری ترتیب یا جایگاه اعداد' : 'Working memory and recall of number sequences or positions.'}</li>
+              <li>{isFa ? 'کنترل پاسخ، انعطاف‌پذیری شناختی و سازگاری با تغییر قانون' : 'Response control, cognitive flexibility and adapting to rule changes.'}</li>
+              <li>{isFa ? 'پیشرفت مرحله‌ای با XP، سطح‌ها، رکوردها و آمار عملکرد' : 'Progress tracking through XP, levels, records and performance stats.'}</li>
             </ul>
           </div>
 
+          <div className="game-subcard p-4 space-y-2">
+            <div className="font-bold text-slate-900 dark:text-white">{isFa ? 'نومورا و ADHD' : 'Nomora and ADHD'}</div>
+            <p>{isFa
+              ? 'تمرین‌های کوتاه نومورا ممکن است برای برخی افراد دارای ADHD به‌عنوان فعالیت مکمل و بازی‌محور جهت تمرین توجه و حافظه کاری مفید باشند. تجربه و نتیجه برای هر فرد متفاوت است. نومورا ابزار تشخیص، درمان یا جایگزین توصیه متخصص نیست.'
+              : 'Nomora’s short, game-based activities may serve as a supplementary way for some people with ADHD to practise attention and working memory. Individual experiences vary. Nomora is not a diagnostic or treatment tool and does not replace professional care.'}</p>
+          </div>
+
+          <div className="game-subcard p-4 space-y-2">
+            <div className="font-bold text-slate-900 dark:text-white">{isFa ? 'طراحی برای تجربه بهتر' : 'Designed for a better experience'}</div>
+            <p>{isFa
+              ? 'می‌توانید سرعت و ریتم بازی را متناسب با ترجیح خود تنظیم کنید، در حالت تمرینی بدون فشار بازی کنید و با فعال‌کردن تنظیمات تمرکز، جلوه‌های حرکتی را کاهش دهید. بازی برای استفاده کوتاه و مرحله‌ای طراحی شده است؛ هر زمان که خواستید استراحت کنید.'
+              : 'Adjust the pace to your preference, use Practice mode without pressure, and reduce motion with Focus settings. Nomora is designed for short sessions—take a break whenever you need one.'}</p>
+          </div>
+
           <div className="game-subcard p-4 space-y-1.5 text-xs">
-            <div className="font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <Mail className="w-4 h-4 text-pink-600 dark:text-[#F82D97]" />
-              <span>{isFa ? 'توسعه‌دهنده و پشتیبانی' : 'Developer & Support'}</span>
-            </div>
-            <p className="text-slate-600 dark:text-slate-300">
-              {isFa
-                ? 'استودیو مستقل نئون پالس · پشتیبانی: support@neonpulse.ir'
-                : 'Neon Pulse Studio · Support: support@neonpulse.ir'}
-            </p>
+            <div className="font-bold text-slate-900 dark:text-white flex items-center gap-2"><Mail className="w-4 h-4 text-pink-600 dark:text-[#F82D97]" /><span>{isFa ? 'توسعه‌دهنده و پشتیبانی' : 'Developer & Support'}</span></div>
+            <p className="text-slate-600 dark:text-slate-300">{isFa ? 'استودیو کایرو گیم · پشتیبانی: kairoos.ir@gmail.com' : 'Kairo Game Studio · Support: kairoos.ir@gmail.com'}</p>
+            <a href="mailto:kairoos.ir@gmail.com" className="text-cyan-700 dark:text-[#00FFD1] underline break-all">kairoos.ir@gmail.com</a>
           </div>
         </div>
 
-        <button
-          type="button"
-          onClick={onClose}
-          className="w-full min-h-[44px] py-2.5 rounded-xl bg-cyan-600 dark:bg-[#00FFD1] text-white dark:text-slate-950 font-display text-sm font-black"
-        >
-          {isFa ? 'بستن' : 'Close'}
-        </button>
+        <button type="button" onClick={onClose} className="w-full min-h-[44px] py-2.5 rounded-xl bg-cyan-600 dark:bg-[#00FFD1] text-white dark:text-slate-950 font-display text-sm font-black">{isFa ? 'بستن' : 'Close'}</button>
       </div>
     </div>
   );

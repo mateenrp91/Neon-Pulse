@@ -54,18 +54,18 @@ export const VisualStreakCounter: React.FC<VisualStreakCounterProps> = ({
     <button
       type="button"
       onClick={onOpenDaily}
-      className="game-panel w-full h-full p-5 flex flex-col justify-between gap-4 text-left rtl:text-right border-orange-500/45 dark:border-[#FF6A00]/45 hover:-translate-y-0.5 hover:border-orange-500 dark:hover:border-[#00FFD1] transition-all duration-150 group"
+      className="game-panel w-full h-full p-3 sm:p-3.5 flex flex-col justify-between gap-2 text-left rtl:text-right border-orange-500/45 dark:border-[#FF6A00]/45 hover:-translate-y-0.5 hover:border-orange-500 dark:hover:border-[#00FFD1] transition-all duration-150 group"
     >
-      <div className="flex items-start justify-between gap-3">
+      <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-3 min-w-0">
           <div
-            className={`w-12 h-12 rounded-xl border flex items-center justify-center shrink-0 transition-transform duration-150 ${
+            className={`w-9 h-9 rounded-lg border flex items-center justify-center shrink-0 transition-transform duration-150 ${
               streak > 0
                 ? 'border-orange-500 bg-orange-500/15 text-orange-600 dark:text-[#FF6A00] dark:shadow-[0_0_16px_rgba(255,106,0,0.4)]'
                 : 'border-pink-500/45 bg-rose-50 dark:bg-[#1a0918] text-pink-700 dark:text-[#F82D97]'
             } ${!reducedMotion ? 'group-hover:scale-105' : ''}`}
           >
-            <Flame className="w-6 h-6" />
+            <Flame className="w-5 h-5" />
           </div>
 
           <div className="min-w-0">
@@ -73,7 +73,7 @@ export const VisualStreakCounter: React.FC<VisualStreakCounterProps> = ({
               {isFa ? 'زنجیره روزانه' : 'Daily Streak'}
             </div>
             <div className="flex items-baseline gap-1.5 mt-0.5">
-              <span className="font-mono-num text-3xl font-black text-slate-900 dark:text-white leading-none">
+              <span className="font-mono-num text-2xl font-black text-slate-900 dark:text-white leading-none">
                 {formatDigits(streak, language)}
               </span>
               <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">
@@ -102,10 +102,10 @@ export const VisualStreakCounter: React.FC<VisualStreakCounterProps> = ({
       </div>
 
       {/* Unboxed 7-Day Neon Equalizer Meter (Hairline separator only, zero nested border box) */}
-      <div className="space-y-2.5 pt-3 border-t border-slate-200 dark:border-slate-800/80">
+      <div className="space-y-1.5 pt-2 border-t border-slate-200 dark:border-slate-800/80">
         <div
           aria-label={isFa ? 'نمودار زنجیره ۷ روزه' : '7-day visual streak chart'}
-          className="h-10 flex items-end gap-1.5 px-1"
+          className="h-6 flex items-end gap-1.5 px-1"
         >
           {bars.map((bar, idx) => (
             <div
@@ -126,7 +126,7 @@ export const VisualStreakCounter: React.FC<VisualStreakCounterProps> = ({
           ))}
         </div>
 
-        <div className="flex items-center justify-between text-xs font-semibold text-slate-700 dark:text-slate-300">
+        <div className="flex items-center justify-between text-[11px] font-semibold text-slate-700 dark:text-slate-300">
           <span className="truncate">
             {completedToday
               ? isFa

@@ -45,6 +45,7 @@ import {
 import { ModeEnvironment } from './components/common/ModeEnvironment';
 import { ErrorBoundary } from './components/common/ErrorBoundary';
 import { MainDashboard } from './components/dashboard/MainDashboard';
+import { MyStatsModal } from './components/modals/MyStatsModal';
 import { GamePlayArena } from './components/gameplay/GamePlayArena';
 import { ResultsScreen } from './components/gameplay/ResultsScreen';
 import { AvatarCustomizerModal } from './components/profile/AvatarCustomizerModal';
@@ -126,6 +127,7 @@ export function App() {
   const [showAvatarModal, setShowAvatarModal] = useState(false);
   const [showMissionsModal, setShowMissionsModal] = useState(false);
   const [showAchievementsModal, setShowAchievementsModal] = useState(false);
+  const [showMyStatsModal, setShowMyStatsModal] = useState(false);
   const [showLeaderboardModal, setShowLeaderboardModal] = useState(false);
   const [showSettingsModal, setShowSettingsModal] = useState(false);
   const [showAboutModal, setShowAboutModal] = useState(false);
@@ -789,6 +791,7 @@ export function App() {
           onToggleMute={toggleMute}
           onOpenStartScreen={() => setShowStartScreen(true)}
           onOpenAvatarProfile={() => setShowAvatarModal(true)}
+          onOpenStats={() => setShowMyStatsModal(true)}
           onOpenModeHelp={(mode) => openModeHelp(mode)}
           onOpenMissions={() => setShowMissionsModal(true)}
           onOpenAchievements={() => setShowAchievementsModal(true)}
@@ -896,6 +899,10 @@ export function App() {
           onWatchRewardedAd={(placement) => setActiveRewardPlacement(placement)}
           onClose={() => setShowMissionsModal(false)}
         />
+      )}
+
+      {showMyStatsModal && (
+        <MyStatsModal save={save} onClose={() => setShowMyStatsModal(false)} />
       )}
 
       {showAchievementsModal && (

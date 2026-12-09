@@ -74,6 +74,7 @@ interface MainDashboardProps {
   onToggleMute: () => void;
   onOpenStartScreen?: () => void;
   onOpenAvatarProfile: () => void;
+  onOpenStats: () => void;
   onOpenAdminDashboard?: () => void;
   onOpenModeHelp: (mode: GameMode) => void;
   onOpenMissions: () => void;
@@ -180,6 +181,7 @@ export const MainDashboard: React.FC<MainDashboardProps> = ({
   onToggleMute,
   onOpenStartScreen,
   onOpenAvatarProfile,
+  onOpenStats,
   onOpenAdminDashboard,
   onOpenModeHelp,
   onOpenMissions,
@@ -440,11 +442,11 @@ export const MainDashboard: React.FC<MainDashboardProps> = ({
                       }`}
                     >
                       {isFa ? (
-                        <span className="text-cyan-700 dark:text-[#00FFD1]">نئون پالس</span>
+                        <span className="text-cyan-700 dark:text-[#00FFD1]">نومورا</span>
                       ) : (
                         <>
-                          <span className="text-cyan-700 dark:text-[#00FFD1]">NEON</span>{' '}
-                          <span className="text-pink-700 dark:text-[#F82D97]">PULSE</span>
+                          <span className="text-cyan-700 dark:text-[#00FFD1]">NO</span>{' '}
+                          <span className="text-pink-700 dark:text-[#F82D97]">MORA</span>
                         </>
                       )}
                     </h1>
@@ -455,7 +457,7 @@ export const MainDashboard: React.FC<MainDashboardProps> = ({
                   </div>
 
                   {/* Level Gauge */}
-                  <div className="relative w-20 h-20 sm:w-22 sm:h-22 shrink-0 flex items-center justify-center">
+                  <button type="button" onClick={() => handleNav(onOpenStats)} aria-label={isFa ? 'مشاهده آمار من و پیشرفت سطح' : 'Open my stats and level progress'} title={isFa ? 'آمار من' : 'My Stats'} className="relative w-20 h-20 sm:w-22 sm:h-22 shrink-0 flex items-center justify-center rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 hover:scale-105 transition-transform">
                     <svg viewBox="0 0 92 92" className="w-full h-full -rotate-90">
                       <circle
                         cx="46"
@@ -497,25 +499,9 @@ export const MainDashboard: React.FC<MainDashboardProps> = ({
                   </div>
                 </div>
 
-                {/* Arcade Quick-Continue Action + Clean XP Bar */}
-                <div className="pt-3 border-t border-slate-200 dark:border-slate-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      soundEngine.unlockFromGesture();
-                      soundEngine.playButtonClick();
-                      onContinueLast();
-                    }}
-                    className="relative overflow-hidden arcade-cta-sheen min-h-[48px] px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#0284c7] to-[#7c3aed] dark:from-[#00FFD1] dark:to-[#01C4E7] text-white dark:text-slate-950 font-display text-xs sm:text-sm font-black flex items-center justify-center gap-2 shadow-md dark:shadow-[0_0_22px_rgba(0,255,209,0.34)] hover:brightness-110 active:scale-[0.98] transition-all shrink-0"
-                  >
-                    <Play className="w-4 h-4 fill-current shrink-0" />
-                    <span>
-                      {copy.continuePlaying} · {copy.modes[continueMode].title.split('·')[0].trim()} #
-                      {formatDigits(continueLvl, save.language)}
-                    </span>
-                  </button>
-
-                  <div className="flex-1 min-w-0 space-y-1.5">
+                {/* Level XP progress: opens the detailed My Stats view */}
+                <div className="pt-3 border-t border-slate-200 dark:border-slate-800/80">
+                  <button type="button" onClick={() => handleNav(onOpenStats)} className="w-full text-left rtl:text-right flex-1 min-w-0 space-y-1.5 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400" aria-label={isFa ? 'مشاهده جزئیات تجربه سطح در آمار من' : 'View level XP details in My Stats'}>
                     <div className="flex items-center justify-between text-xs font-mono-num font-bold text-slate-700 dark:text-slate-200">
                       <span className="truncate">
                         {isFa
@@ -548,7 +534,7 @@ export const MainDashboard: React.FC<MainDashboardProps> = ({
             </section>
 
             {/* Economy, Speed & Optional Rewarded Boost Bar */}
-            <section className="game-panel px-4 py-3 flex flex-wrap items-center justify-between gap-2.5 border-cyan-500/35 dark:border-[#00FFD1]/35">
+            <section className="game-panel px-4 py-2 flex flex-wrap items-center justify-between gap-2 border-cyan-500/35 dark:border-[#00FFD1]/35">
               <div className="flex flex-wrap items-center gap-3 text-xs font-bold">
                 <span className="inline-flex items-center gap-1 font-mono-num text-pink-700 dark:text-[#ff8cc8]">
                   <Zap className="w-4 h-4 shrink-0" />
@@ -668,7 +654,7 @@ export const MainDashboard: React.FC<MainDashboardProps> = ({
                           setSelectedTier(null);
                         }
                       }}
-                      className={`game-panel group relative overflow-hidden p-4 sm:p-5 flex flex-col justify-between gap-3.5 min-h-[144px] sm:min-h-[154px] text-left rtl:text-right transition-all duration-150 hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer ${item.gridSpanClass} ${item.borderAccent}`}
+                      className={`game-panel group relative overflow-hidden p-4 sm:p-5 flex flex-col items-center justify-center gap-3 min-h-[176px] sm:min-h-[188px] text-center transition-all duration-150 hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer ${item.gridSpanClass} ${item.borderAccent}`}
                     >
                       {!artFailed ? (
                         <img
@@ -698,27 +684,27 @@ export const MainDashboard: React.FC<MainDashboardProps> = ({
                         className={`absolute top-0 left-0 right-0 h-[2.5px] bg-gradient-to-r ${item.rimBar} opacity-85`}
                       />
 
-                      <div className="relative z-10 flex items-start justify-between gap-2 w-full">
-                        <div className="flex items-start gap-3 min-w-0 flex-1">
+                      <div className="relative z-10 w-full flex items-center justify-center">
+                        <div className="flex flex-col items-center justify-center gap-2 min-w-0 flex-1">
                           <div
-                            className={`w-11 h-11 rounded-xl border flex items-center justify-center shrink-0 transition-transform duration-150 group-hover:scale-105 ${item.iconBoxClass}`}
+                            className={`w-14 h-14 sm:w-16 sm:h-16 rounded-2xl border flex items-center justify-center shrink-0 transition-transform duration-150 group-hover:scale-110 [&>svg]:w-7 [&>svg]:h-7 ${item.iconBoxClass}`}
                           >
                             {item.icon}
                           </div>
 
                           <div className="min-w-0 flex-1">
                             <div
-                              className={`font-display text-sm sm:text-base font-black tracking-tight truncate ${item.accentText}`}
+                              className={`font-display text-base sm:text-lg font-black tracking-tight ${item.accentText}`}
                             >
                               {info.title}
                             </div>
-                            <div className="text-xs text-slate-700 dark:text-slate-200 line-clamp-1 mt-0.5 font-semibold">
+                            <div className="text-xs sm:text-sm text-slate-700 dark:text-slate-200 line-clamp-2 mt-1 font-semibold text-center max-w-[28rem] mx-auto">
                               {info.short}
                             </div>
                           </div>
                         </div>
 
-                        <div className="flex items-center gap-1 shrink-0">
+                        <div className="absolute top-3 right-3 rtl:right-auto rtl:left-3 flex items-center gap-1 shrink-0">
                           <button
                             type="button"
                             onClick={(e) => {
