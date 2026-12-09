@@ -43,9 +43,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
       - name: Install dependencies
-        run: npm ci --legacy-peer-deps
+        run: npm install --legacy-peer-deps
       - name: Create isolated test database schema
         run: npx drizzle-kit push --config=src/db/drizzle.config.ts --force
       - name: Build API server
