@@ -42,24 +42,29 @@ jobs:
           python3 - <<'PY'
           from pathlib import Path
           from PIL import Image
-          # Keep the supplied logo artwork and its original colors intact.
           source = Image.open("public/nomora-logo.webp").convert("RGB")
-          def render(size):
-              return source.resize((size, size), Image.Resampling.LANCZOS)
-          for density, size, foreground_size in [
-              ("mipmap-mdpi", 48, 108), ("mipmap-hdpi", 72, 162),
-              ("mipmap-xhdpi", 96, 216), ("mipmap-xxhdpi", 144, 324),
-              ("mipmap-xxxhdpi", 192, 432),
+          # Keep the complete original square artwork, including its black background.
+          # Do not create adaptive foreground masks or remove/recolor any pixels.
+          for density, size in [
+              ("mipmap-mdpi", 48), ("mipmap-hdpi", 72),
+              ("mipmap-xhdpi", 96), ("mipmap-xxhdpi", 144),
+              ("mipmap-xxxhdpi", 192),
           ]:
               folder = Path("android/app/src/main/res") / density
               folder.mkdir(parents=True, exist_ok=True)
-              icon = render(size)
+              icon = source.resize((size, size), Image.Resampling.LANCZOS)
               icon.save(folder / "ic_launcher.png", optimize=True)
               icon.save(folder / "ic_launcher_round.png", optimize=True)
-              render(foreground_size).save(folder / "ic_launcher_foreground.png", optimize=True)
-          render(512).save("store-assets/cafe-bazaar-icon-512.png", optimize=True)
-          render(256).save("public/favicon.png", optimize=True)
+          source.resize((512, 512), Image.Resampling.LANCZOS).save(
+              "store-assets/cafe-bazaar-icon-512.png", optimize=True
+          )
+          source.resize((256, 256), Image.Resampling.LANCZOS).save(
+              "public/favicon.png", optimize=True
+          )
           PY
+          # Force Android to use the exact full-color raster launcher icons.
+          rm -f android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
+          rm -f android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
 
       - name: Type check
         run: bun run lint
@@ -83,15 +88,15 @@ jobs:
 
       - name: Verify APK output
         run: |
-          test -s downloads/Neon-Pulse-universal.apk
-          file downloads/Neon-Pulse-universal.apk
-          sha256sum downloads/Neon-Pulse-universal.apk
+          test -s downloads/Nomora-universal.apk
+          file downloads/Nomora-universal.apk
+          sha256sum downloads/Nomora-universal.apk
 
       - name: Upload universal APK
         uses: actions/upload-artifact@v4
         with:
           name: Nomora-Android-Universal-Release
-          path: downloads/Neon-Pulse-universal.apk
+          path: downloads/Nomora-universal.apk
           if-no-files-found: error
           retention-days: 30
 
@@ -99,10 +104,10 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add downloads/Neon-Pulse-universal.apk
+          git add downloads/Nomora-universal.apk
           if git diff --cached --quiet; then
             echo "APK is already up to date."
           else
-            git commit -m "Publish universal Android release APK"
+            git commit -m "Publish Nomora universal Android release APK"
             git push
           fi
