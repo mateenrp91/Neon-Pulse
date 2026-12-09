@@ -72,7 +72,7 @@ export const AboutGameModal: React.FC<{
 
           <div className="game-subcard p-4 space-y-1.5 text-xs">
             <div className="font-bold text-slate-900 dark:text-white flex items-center gap-2"><Mail className="w-4 h-4 text-pink-600 dark:text-[#F82D97]" /><span>{isFa ? 'توسعه‌دهنده و پشتیبانی' : 'Developer & Support'}</span></div>
-            <p className="text-slate-600 dark:text-slate-300">{isFa ? 'استودیو کایرو گیم · پشتیبانی: kairoos.ir@gmail.com' : 'Kairo Game Studio · Support: kairoos.ir@gmail.com'}</p>
+            <p className="text-slate-600 dark:text-slate-300">{isFa ? 'ساخته شده توسط کایروگیم · برای پیشنهاد و انتقاد: kairoos.ir@gmail.com' : 'Made by KairoGame · Feedback: kairoos.ir@gmail.com'}</p>
             <a href="mailto:kairoos.ir@gmail.com" className="text-cyan-700 dark:text-[#00FFD1] underline break-all">kairoos.ir@gmail.com</a>
           </div>
         </div>
