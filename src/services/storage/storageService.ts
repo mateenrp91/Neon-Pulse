@@ -463,6 +463,8 @@ export function recordCompletedSession(
   // Career XP is earned only by first-clearing unique campaign stages.
   // Replays, failed attempts, daily rounds and mission bonuses cannot accelerate player levels.
   const totalXp = getCareerXpFromCompletedStages(nextLevelProgress);
+  const careerXpDelta = Math.max(0, totalXp - save.profile.xp);
+  telemetry.xpEarned = careerXpDelta;
   const lvlInfo = getLevelFromXp(totalXp);
 
   const totalStars = Object.values(nextLevelProgress).reduce(
@@ -545,7 +547,7 @@ export function recordCompletedSession(
     ...rawResult,
     starsDelta,
     isDuplicateReplay: wasAlreadyCompleted,
-    xpEarned: Math.max(0, totalXp - save.profile.xp),
+    xpEarned: careerXpDelta,
     previousPlayerLevel: prevLevel,
     newPlayerLevel: lvlInfo.level,
     isNewBest,
