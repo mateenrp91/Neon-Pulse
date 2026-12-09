@@ -97,27 +97,27 @@ export const TRANSLATIONS = {
       number_rush: {
         title: 'Neon Number Rush',
         short: 'Speed Sequence Arena',
-        desc: 'Find number sequences fast.'
+        desc: 'Find numbers in order.'
       },
       shadow_memory: {
         title: 'Shadow Memory Grid',
         short: 'Stealth Recall Matrix',
-        desc: 'Memorize number positions.'
+        desc: 'Remember number positions.'
       },
       sudden_death: {
         title: 'Sudden Death · Time Bomb',
         short: 'Fuse Per Target Tap',
-        desc: 'Tap targets before time runs out.'
+        desc: 'Hit targets before time runs out.'
       },
       color_pulse: {
         title: 'Color Pulse · Even & Odd',
         short: 'Live Polarity Flip',
-        desc: 'Spot even and odd numbers by color.'
+        desc: 'Sort even and odd by color.'
       },
       rule_switch: {
         title: 'Rule Switch',
         short: 'Shape & Rule Arena',
-        desc: 'Adapt as the rules change.'
+        desc: 'Adapt to changing rules.'
       },
     } as Record<GameMode, { title: string; short: string; desc: string }>,
     tiers: {
@@ -235,12 +235,12 @@ export const TRANSLATIONS = {
       number_rush: {
         title: 'شتاب اعداد نئون',
         short: 'اسکن بصری و سرعت',
-        desc: 'اعداد را به ترتیب پیدا کنید.'
+        desc: 'اعداد را به‌ترتیب پیدا کنید.'
       },
       shadow_memory: {
         title: 'شبکه حافظه سایه',
         short: 'حافظه کاری و یادآوری',
-        desc: 'جای اعداد را حفظ کنید.'
+        desc: 'جای اعداد را به خاطر بسپارید.'
       },
       sudden_death: {
         title: 'مرگ ناگهانی · بمب ساعتی',
@@ -250,12 +250,12 @@ export const TRANSLATIONS = {
       color_pulse: {
         title: 'پالس رنگ · زوج و فرد',
         short: 'کنترل تکانه و واکنش',
-        desc: 'اعداد زوج و فرد را تشخیص دهید.'
+        desc: 'زوج و فرد را با رنگ تشخیص دهید.'
       },
       rule_switch: {
         title: 'تغییر قانون',
         short: 'چالش شکل و قانون زنده',
-        desc: 'با تغییر قوانین هماهنگ شوید.'
+        desc: 'با تغییر قانون هماهنگ شوید.'
       },
     } as Record<GameMode, { title: string; short: string; desc: string }>,
     tiers: {
