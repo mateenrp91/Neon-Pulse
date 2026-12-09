@@ -41,7 +41,9 @@ export function getCareerXpFromCompletedStages(
   ]);
   for (const [key, progress] of Object.entries(levelProgress)) {
     if (!progress?.completed) continue;
-    const [mode, tier, rawId] = key.split(':');
+    const parts = key.split(':');
+    if (parts.length !== 3) continue;
+    const [mode, tier, rawId] = parts;
     const stageId = Number(rawId);
     if (
       !validModes.has(mode) ||
