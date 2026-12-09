@@ -1,0 +1,65 @@
+name: Nomora API load test
+
+on:
+  workflow_dispatch:
+    inputs:
+      base_url:
+        description: "Staging API base URL (must contain staging, stage, test or dev)"
+        required: true
+        type: string
+      confirm_staging:
+        description: "I confirm this is a disposable/staging environment, not production"
+        required: true
+        type: boolean
+        default: false
+      max_vus:
+        description: "Peak concurrent virtual users (1-1000)"
+        required: true
+        type: choice
+        options: ["25", "100", "250", "500", "1000"]
+        default: "1000"
+
+permissions:
+  contents: read
+
+jobs:
+  load-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate target and safety confirmation
+        env:
+          TARGET_URL: ${{ inputs.base_url }}
+          CONFIRM_STAGING: ${{ inputs.confirm_staging }}
+          MAX_VUS: ${{ inputs.max_vus }}
+        run: |
+          case "$TARGET_URL" in
+            https://*|http://*) ;;
+            *) echo "::error::base_url must be an http(s) URL"; exit 1 ;;
+          esac
+          case "$TARGET_URL" in
+            *staging*|*stage*|*test*|*dev*|http://localhost*|http://127.0.0.1*) ;;
+            *) echo "::error::Only an explicitly named staging/test/dev host is accepted"; exit 1 ;;
+          esac
+          [ "$CONFIRM_STAGING" = "true" ] || { echo "::error::Confirm staging environment before load testing"; exit 1; }
+          echo "Target: $TARGET_URL"
+          echo "Peak virtual users: $MAX_VUS"
+      - name: Run k6 load test
+        env:
+          BASE_URL: ${{ inputs.base_url }}
+          MAX_VUS: ${{ inputs.max_vus }}
+        run: |
+          docker run --rm \
+            -e BASE_URL -e MAX_VUS \
+            -v "$GITHUB_WORKSPACE/tests/load:/scripts:ro" \
+            grafana/k6:latest run /scripts/nomora-api.js \
+            --summary-export=/tmp/summary.json | tee k6-output.txt
+      - name: Upload load-test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nomora-k6-report
+          path: k6-output.txt
+          if-no-files-found: warn
+          retention-days: 14
