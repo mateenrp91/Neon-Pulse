@@ -28,9 +28,9 @@ interface TrackComposition {
 }
 
 /**
- * Brand-New Neon Arcade OST Engine
- * - 8 freshly composed tracks in distinct musical keys & driving synthwave/arcade grooves.
- * - Zero harsh white-noise hiss or raw clipping; sculpted sine/triangle voices + gentle stereo feedback echo.
+ * Nomora Focus-First OST Engine
+ * - A softer ambient-electronic palette with rounded sine tones and warm sustained chords.
+ * - Percussion is intentionally removed to reduce rhythmic distraction during focus play.
  */
 const TRACKS: Record<TrackId, TrackComposition> = {
   // 1. Menu ("Midnight Arcade"): 116 BPM · Am -> F -> C -> G outrun synth groove
@@ -628,11 +628,11 @@ class SoundEngine {
     if (bassFreq > 0) {
       const osc = this.ctx.createOscillator();
       const gain = this.ctx.createGain();
-      osc.type = comp.bassWave;
+      osc.type = 'sine';
       osc.frequency.setValueAtTime(bassFreq, time);
 
       gain.gain.setValueAtTime(0.0001, time);
-      gain.gain.linearRampToValueAtTime(comp.bassGain, time + 0.014);
+      gain.gain.linearRampToValueAtTime(comp.bassGain * 0.72, time + 0.014);
       gain.gain.exponentialRampToValueAtTime(0.0001, time + stepDur * 1.75);
 
       osc.connect(gain);
@@ -648,7 +648,7 @@ class SoundEngine {
       const arpGain = this.ctx.createGain();
       arpOsc.type = 'sine';
       arpOsc.frequency.setValueAtTime(arpFreq, time);
-      const arpPeak = 0.044 + Math.min(0.025, this.comboIntensity * 0.002);
+      const arpPeak = 0.024 + Math.min(0.008, this.comboIntensity * 0.001);
       arpGain.gain.setValueAtTime(0.0001, time);
       arpGain.gain.linearRampToValueAtTime(arpPeak, time + 0.01);
       arpGain.gain.exponentialRampToValueAtTime(0.0001, time + stepDur * 1.35);
@@ -665,18 +665,18 @@ class SoundEngine {
       const osc = this.ctx.createOscillator();
       const subOsc = this.ctx.createOscillator();
       const gain = this.ctx.createGain();
-      osc.type = comp.leadWave;
+      osc.type = 'sine';
       subOsc.type = 'sine';
       osc.frequency.setValueAtTime(leadFreq, time);
       subOsc.frequency.setValueAtTime(leadFreq * 0.5, time);
 
-      const peak = comp.leadGain + Math.min(0.028, this.comboIntensity * 0.002);
+      const peak = comp.leadGain * 0.62 + Math.min(0.012, this.comboIntensity * 0.001);
       gain.gain.setValueAtTime(0.0001, time);
       gain.gain.linearRampToValueAtTime(peak, time + 0.018);
       gain.gain.exponentialRampToValueAtTime(0.0001, time + stepDur * 3.0);
 
       const subGain = this.ctx.createGain();
-      subGain.gain.value = 0.34;
+      subGain.gain.value = 0.18;
 
       osc.connect(gain);
       subOsc.connect(subGain);
@@ -700,7 +700,7 @@ class SoundEngine {
         osc.frequency.setValueAtTime(f, time);
 
         gain.gain.setValueAtTime(0.0001, time);
-        gain.gain.linearRampToValueAtTime(comp.padGain, time + stepDur * 3.2);
+        gain.gain.linearRampToValueAtTime(comp.padGain * 0.82, time + stepDur * 3.2);
         gain.gain.exponentialRampToValueAtTime(0.0001, time + stepDur * 15.0);
 
         osc.connect(gain);
@@ -710,57 +710,7 @@ class SoundEngine {
       });
     }
 
-    // 5. Punchy Clean 808 Sub-Kick
-    if (comp.kickSteps[barStep]) {
-      const osc = this.ctx.createOscillator();
-      const gain = this.ctx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(118, time);
-      osc.frequency.exponentialRampToValueAtTime(43, time + 0.11);
-
-      gain.gain.setValueAtTime(0.0001, time);
-      gain.gain.linearRampToValueAtTime(0.22, time + 0.008);
-      gain.gain.exponentialRampToValueAtTime(0.0001, time + 0.14);
-
-      osc.connect(gain);
-      gain.connect(this.musicGain);
-      osc.start(time);
-      osc.stop(time + 0.15);
-    }
-
-    // 6. Clean Tonal Synth Rim-Snap (zero static white noise)
-    if (comp.snareSteps[barStep]) {
-      const bodyOsc = this.ctx.createOscillator();
-      const bodyGain = this.ctx.createGain();
-      bodyOsc.type = 'triangle';
-      bodyOsc.frequency.setValueAtTime(260, time);
-      bodyOsc.frequency.exponentialRampToValueAtTime(132, time + 0.055);
-      bodyGain.gain.setValueAtTime(0.0001, time);
-      bodyGain.gain.linearRampToValueAtTime(0.085, time + 0.005);
-      bodyGain.gain.exponentialRampToValueAtTime(0.0001, time + 0.065);
-      bodyOsc.connect(bodyGain);
-      bodyGain.connect(this.musicGain);
-      bodyOsc.start(time);
-      bodyOsc.stop(time + 0.075);
-    }
-
-    // 7. Crisp Tonal Hi-Tick (pure sine shimmer, zero hiss)
-    if (comp.hatSteps[barStep]) {
-      const tickOsc = this.ctx.createOscillator();
-      const tGain = this.ctx.createGain();
-      tickOsc.type = 'sine';
-      tickOsc.frequency.setValueAtTime(1680, time);
-      tickOsc.frequency.exponentialRampToValueAtTime(1040, time + 0.024);
-
-      tGain.gain.setValueAtTime(0.0001, time);
-      tGain.gain.linearRampToValueAtTime(0.022, time + 0.004);
-      tGain.gain.exponentialRampToValueAtTime(0.0001, time + 0.028);
-
-      tickOsc.connect(tGain);
-      tGain.connect(this.musicGain);
-      tickOsc.start(time);
-      tickOsc.stop(time + 0.035);
-    }
+    // Nomora's new focus-first soundtrack omits percussion layers for a calmer, less distracting sound.
   }
 
   private stopMusicLoopOnly() {

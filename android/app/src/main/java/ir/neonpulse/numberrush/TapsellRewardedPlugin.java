@@ -12,7 +12,11 @@ import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.CapacitorPlugin;
 
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -31,6 +35,8 @@ public class TapsellRewardedPlugin extends Plugin {
     private static final String TAG = "NomoraTapsell";
     private static final String TAPSELL_APP_KEY = "rlkflmgacjqnrgcpmddikpdgspcbfmjeoiaggcgnpedfabqponoskmriqeqtasdclebgrc";
     private final Map<String, String> loadedAds = new ConcurrentHashMap<>();
+    private final Map<String, List<PluginCall>> pendingLoads = new ConcurrentHashMap<>();
+    private final Set<String> loadingZones = ConcurrentHashMap.newKeySet();
     private volatile boolean initialized = false;
 
     @Override
@@ -41,6 +47,7 @@ public class TapsellRewardedPlugin extends Plugin {
             public void onInitializeSuccess(AdNetworks adNetworks) {
                 initialized = true;
                 Log.i(TAG, "Tapsell initialized: " + adNetworks.name());
+                preloadRewardedZones();
             }
 
             @Override
@@ -63,26 +70,78 @@ public class TapsellRewardedPlugin extends Plugin {
             return;
         }
 
-        TapsellPlus.requestRewardedVideoAd(getActivity(), zoneId, new AdRequestCallback() {
-            @Override
-            public void response(TapsellPlusAdModel model) {
-                super.response(model);
-                if (model == null || model.getResponseId() == null) {
-                    call.reject("تبلیغی برای نمایش دریافت نشد.");
-                    return;
-                }
-                loadedAds.put(zoneId, model.getResponseId());
+        requestRewardedAd(zoneId, call);
+    }
+
+
+    private void preloadRewardedZones() {
+        String[] zones = new String[] {
+            "6b198b5312a52b386e5f0dad",
+            "6b198ba486402a09ca088a75",
+            "6b198bb886402a09ca088a76"
+        };
+        for (String zoneId : zones) {
+            requestRewardedAd(zoneId, null);
+        }
+    }
+
+    private void requestRewardedAd(String zoneId, PluginCall call) {
+        String cached = loadedAds.get(zoneId);
+        if (cached != null) {
+            if (call != null) {
                 JSObject result = new JSObject();
                 result.put("loaded", true);
                 call.resolve(result);
             }
+            return;
+        }
+
+        if (call != null) {
+            pendingLoads.computeIfAbsent(zoneId,
+                key -> Collections.synchronizedList(new ArrayList<>())).add(call);
+        }
+        if (!loadingZones.add(zoneId)) return;
+
+        TapsellPlus.requestRewardedVideoAd(getActivity(), zoneId, new AdRequestCallback() {
+            @Override
+            public void response(TapsellPlusAdModel model) {
+                super.response(model);
+                loadingZones.remove(zoneId);
+                if (model == null || model.getResponseId() == null) {
+                    rejectPendingLoads(zoneId, "تبلیغی برای نمایش دریافت نشد.");
+                    return;
+                }
+                loadedAds.put(zoneId, model.getResponseId());
+                List<PluginCall> waiting = pendingLoads.remove(zoneId);
+                if (waiting != null) {
+                    synchronized (waiting) {
+                        for (PluginCall pending : waiting) {
+                            JSObject result = new JSObject();
+                            result.put("loaded", true);
+                            pending.resolve(result);
+                        }
+                    }
+                }
+            }
 
             @Override
             public void error(@NonNull String message) {
-                Log.w(TAG, "Rewarded ad request failed: " + message);
-                call.reject(message);
+                super.error(message);
+                loadingZones.remove(zoneId);
+                Log.w(TAG, "Rewarded ad preload/request failed for " + zoneId + ": " + message);
+                rejectPendingLoads(zoneId, message);
             }
         });
+    }
+
+    private void rejectPendingLoads(String zoneId, String message) {
+        List<PluginCall> waiting = pendingLoads.remove(zoneId);
+        if (waiting == null) return;
+        synchronized (waiting) {
+            for (PluginCall pending : waiting) {
+                pending.reject(message);
+            }
+        }
     }
 
     @PluginMethod
@@ -110,6 +169,7 @@ public class TapsellRewardedPlugin extends Plugin {
                         JSObject result = new JSObject();
                         result.put("rewarded", false);
                         call.resolve(result);
+                        requestRewardedAd(zoneId, null);
                     }
                 }, 800);
             }
@@ -122,6 +182,7 @@ public class TapsellRewardedPlugin extends Plugin {
                 result.put("rewarded", true);
                 result.put("transactionId", responseId + "-" + UUID.randomUUID());
                 call.resolve(result);
+                requestRewardedAd(zoneId, null);
             }
 
             @Override
