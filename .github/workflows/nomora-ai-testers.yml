@@ -6,6 +6,10 @@
 name: Nomora AI testers
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/qa-run-once'
   workflow_dispatch:
     inputs:
       android_personas:
@@ -115,9 +119,9 @@ jobs:
           [ "$KEY" != "$TEMPLATE_KEY" ] || [ "$GITHUB_REPOSITORY" = pierridotite/mobile-agent-testers ] || { echo "::error::results_public.pem is still the template's key: run ./setup.sh, which creates your key and commits it"; exit 1; }
       - id: m
         env:
-          A: ${{ inputs.android_personas }}
-          I: ${{ inputs.ios_personas }}
-          W: ${{ inputs.web_personas }}
+          A: ${{ inputs.android_personas || 'nima,darya,arman,roya,sina,ava' }}
+          I: ${{ inputs.ios_personas || 'none' }}
+          W: ${{ inputs.web_personas || 'none' }}
           U: ${{ inputs.web_url }}
         run: |
           { PERSONAS="$A" PLATFORM=android python3 scripts/matrix.py
@@ -157,12 +161,12 @@ jobs:
           restore-keys: npm-android-
       - name: Build APK (any framework, log kept private)
         env:
-          APP_DIR: ${{ inputs.source_repo != '' && format('src/{0}', inputs.app_dir) || inputs.app_dir }}
+          APP_DIR: ${{ inputs.source_repo != '' && format('src/{0}', inputs.app_dir || '.') || (inputs.app_dir || '.') }}
           BUILD_COMMAND: ${{ inputs.android_build }}
           BUILD_ARGS: ${{ inputs.build_args }}
           BUILD_ARGS_SECRET: ${{ secrets.BUILD_ARGS }}
           ARTIFACT: ${{ inputs.apk_path }}
-          FRAMEWORK: ${{ inputs.framework }}   # through env, like the others: ${{ }} in run: is shell
+          FRAMEWORK: ${{ inputs.framework || 'capacitor' }}   # through env, like the others: ${{ }} in run: is shell
         run: bash scripts/build/android.sh "$APP_DIR" "$FRAMEWORK"
       # Public: which source was built and the hash of the APK, nothing from inside it
       - name: What was built
@@ -220,13 +224,13 @@ jobs:
           restore-keys: npm-pods-ios-
       - name: Build Simulator .app (any framework, arm64, unsigned, log kept private)
         env:
-          APP_DIR: ${{ inputs.source_repo != '' && format('src/{0}', inputs.app_dir) || inputs.app_dir }}
+          APP_DIR: ${{ inputs.source_repo != '' && format('src/{0}', inputs.app_dir || '.') || (inputs.app_dir || '.') }}
           BUILD_COMMAND: ${{ inputs.ios_build }}
           BUILD_ARGS: ${{ inputs.build_args }}
           BUILD_ARGS_SECRET: ${{ secrets.BUILD_ARGS }}
           ARTIFACT: ${{ inputs.ios_app_path }}
           IOS_SCHEME: ${{ vars.IOS_SCHEME }}   # optional repo variable, for projects with several schemes
-          FRAMEWORK: ${{ inputs.framework }}   # through env, like the others: ${{ }} in run: is shell
+          FRAMEWORK: ${{ inputs.framework || 'capacitor' }}   # through env, like the others: ${{ }} in run: is shell
         run: bash scripts/build/ios.sh "$APP_DIR" "$FRAMEWORK"
       - name: Encrypt .app
         env: { ARTIFACT_PASSPHRASE: "${{ secrets.ARTIFACT_PASSPHRASE }}" }
@@ -296,18 +300,18 @@ jobs:
       # replayed once the agent is done (scripts/ecr_replay.py), or replays the traces kept
       # in a folder several times (replay_traces, scripts/replay_set.py). Both are pinned.
       - name: Explore-Compile-Replay (replay_path, replay_traces)
-        if: inputs.replay_path || inputs.replay_traces != ''
+        if: inputs.replay_path || inputs.replay_traces != '' || github.event_name == 'push'
         uses: actions/checkout@v4
         with:
           repository: pierridotite/explore-compile-replay
           ref: f89aa1343119a0b95d95a9342e558b2d6db847ec
           path: .ecr
           persist-credentials: false
-      - if: inputs.replay_path || inputs.replay_traces != ''
+      - if: inputs.replay_path || inputs.replay_traces != '' || github.event_name == 'push'
         uses: actions/setup-node@v4
         with: { node-version: 22 }
       - name: Maestro (replay_path, replay_traces)
-        if: inputs.replay_path || inputs.replay_traces != ''
+        if: inputs.replay_path || inputs.replay_traces != '' || github.event_name == 'push'
         env: { MAESTRO_VERSION: 2.12.1 }
         run: |
           npm install -g --silent pnpm@10 && (cd .ecr && pnpm install --frozen-lockfile --silent)
@@ -336,14 +340,14 @@ jobs:
           NETWORK: ${{ matrix.network }}
           LOCALE: ${{ matrix.locale }}
           GEO: ${{ matrix.geo }}
-          APP_ID: ${{ inputs.app_id }}
-          BRIEF: ${{ inputs.bug_report != '' && inputs.brief == 'AGENT_BRIEF.md' && 'briefs/reproduce.md' || inputs.brief }}
-          MODEL: ${{ inputs.model }}
+          APP_ID: ${{ inputs.app_id || 'ir.neonpulse.numberrush' }}
+          BRIEF: ${{ inputs.bug_report != '' && inputs.brief == 'AGENT_BRIEF.md' && 'briefs/reproduce.md' || inputs.brief || 'briefs/nomora.md' }}
+          MODEL: ${{ inputs.model || 'haiku' }}
           LLM_BASE_URL: ${{ inputs.llm_base_url }}
           LLM_API_KEY: ${{ (inputs.replay_traces == '' || inputs.repair != '') && secrets.LLM_API_KEY || '' }}
-          BLOCK_HOSTS: ${{ inputs.block_hosts }}
+          BLOCK_HOSTS: ${{ inputs.block_hosts || 'app.posthog.com eu.i.posthog.com us.i.posthog.com graph.facebook.com api.mixpanel.com api2.amplitude.com' }}
           RECORD_VIDEO: ${{ inputs.record_video }}
-          REPLAY_PATH: ${{ inputs.replay_path }}
+          REPLAY_PATH: ${{ inputs.replay_path || github.event_name == 'push' }}
           MAP: ${{ inputs.map }}
           REPLAY_TRACES: ${{ inputs.replay_traces }}
           REPLAY_TIMES: ${{ inputs.replay_times }}
@@ -464,12 +468,12 @@ jobs:
           COLOR_FILTER: ${{ matrix.color_filter }}
           LOCALE: ${{ matrix.locale }}
           GEO: ${{ matrix.geo }}
-          APP_ID: ${{ inputs.app_id }}
-          BRIEF: ${{ inputs.bug_report != '' && inputs.brief == 'AGENT_BRIEF.md' && 'briefs/reproduce.md' || inputs.brief }}
-          MODEL: ${{ inputs.model }}
+          APP_ID: ${{ inputs.app_id || 'ir.neonpulse.numberrush' }}
+          BRIEF: ${{ inputs.bug_report != '' && inputs.brief == 'AGENT_BRIEF.md' && 'briefs/reproduce.md' || inputs.brief || 'briefs/nomora.md' }}
+          MODEL: ${{ inputs.model || 'haiku' }}
           LLM_BASE_URL: ${{ inputs.llm_base_url }}
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
-          BLOCK_HOSTS: ${{ inputs.block_hosts }}
+          BLOCK_HOSTS: ${{ inputs.block_hosts || 'app.posthog.com eu.i.posthog.com us.i.posthog.com graph.facebook.com api.mixpanel.com api2.amplitude.com' }}
           RECORD_VIDEO: ${{ inputs.record_video }}
         run: bash scripts/ios/run_agent.sh
 
@@ -540,11 +544,11 @@ jobs:
           LOCALE: ${{ matrix.locale }}
           GEO: ${{ matrix.geo }}
           WEB_URL: ${{ inputs.web_url }}
-          BRIEF: ${{ inputs.bug_report != '' && inputs.brief == 'AGENT_BRIEF.md' && 'briefs/reproduce.md' || inputs.brief }}
-          MODEL: ${{ inputs.model }}
+          BRIEF: ${{ inputs.bug_report != '' && inputs.brief == 'AGENT_BRIEF.md' && 'briefs/reproduce.md' || inputs.brief || 'briefs/nomora.md' }}
+          MODEL: ${{ inputs.model || 'haiku' }}
           LLM_BASE_URL: ${{ inputs.llm_base_url }}
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
-          BLOCK_HOSTS: ${{ inputs.block_hosts }}
+          BLOCK_HOSTS: ${{ inputs.block_hosts || 'app.posthog.com eu.i.posthog.com us.i.posthog.com graph.facebook.com api.mixpanel.com api2.amplitude.com' }}
           RECORD_VIDEO: ${{ inputs.record_video }}
         run: bash scripts/web/run_agent.sh
 
