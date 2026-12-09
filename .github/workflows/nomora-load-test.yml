@@ -52,6 +52,7 @@ jobs:
           BASE_URL: ${{ inputs.base_url }}
           MAX_VUS: ${{ inputs.max_vus }}
         run: |
+          set -o pipefail
           docker run --rm \
             -e BASE_URL -e MAX_VUS \
             -v "$GITHUB_WORKSPACE/tests/load:/scripts:ro" \
