@@ -42,3 +42,23 @@ Do not click or interact with any advertisement creative, external link, purchas
 - For entertainment/engagement, score separately: clarity, fun, challenge balance, visual polish, replay motivation (each /10). Explain the reason, do not give generic praise.
 - Finish with: (a) release blockers, (b) important fixes, (c) polish/feature opportunities, (d) strengths worth preserving, (e) persona verdict: keep playing/recommend? yes/no/unsure and why.
 - If the app prevents you from reaching a mode within the action budget, state exactly where you stopped. Never mark unvisited modes as passed.
+
+
+## Required player-experience survey (answer every field)
+At the end of the run, output a clearly labelled **PLAYER FEEDBACK** section with these exact fields. Be honest and base answers only on screens and play actually reached:
+- assigned_mode:
+- completion_status: completed / lost / abandoned / blocked / not_started
+- completion_evidence: what exact in-game end state was reached; if not completed, last screen/action
+- difficulty_vote: very_easy / easy / balanced / hard / very_hard / impossible_to_judge
+- fun_score_0_to_10:
+- satisfaction: very_satisfied / satisfied / neutral / dissatisfied / very_dissatisfied
+- would_replay: yes / no / unsure
+- would_recommend: yes / no / unsure
+- main_positive:
+- main_negative:
+- confusing_or_frustrating_moment:
+- perceived_focus_experience: felt_engaging / no_noticeable_effect / felt_overloading / impossible_to_judge
+- attention_friction: short_instructions / visual_clutter / time_pressure / repetitive_play / unclear_rules / none_observed
+- confidence: low / medium / high
+
+Do not infer a real user's diagnosis or claim ADHD benefit. This is an AI persona's simulated impression only, not evidence of clinical efficacy. If the app or emulator prevents play, do not invent a player review. Keep a separate factual test result and subjective persona opinion. Each tester must report only its assigned mode; do not mark other modes as tested.
