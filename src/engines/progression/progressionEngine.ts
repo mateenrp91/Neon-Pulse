@@ -21,7 +21,7 @@ export const RANK_TITLES: Array<{
 
 export const MAX_PLAYER_LEVEL = 1000;
 export const TOTAL_CORE_STAGES = 5 * 3 * 360;
-export const XP_PER_LEVEL = 540;
+export const XP_PER_LEVEL = MAX_CAREER_XP / (MAX_PLAYER_LEVEL - 1);
 export const MAX_CAREER_XP = TOTAL_CORE_STAGES * 100;
 
 export function xpForFirstClear(tier: 'easy' | 'medium' | 'hard'): number {
@@ -32,12 +32,25 @@ export function getCareerXpFromCompletedStages(
   levelProgress: Record<string, { completed: boolean }>
 ): number {
   let xp = 0;
+  const validModes = new Set([
+    'number_rush',
+    'shadow_memory',
+    'sudden_death',
+    'color_pulse',
+    'rule_switch',
+  ]);
   for (const [key, progress] of Object.entries(levelProgress)) {
     if (!progress?.completed) continue;
-    const tier = key.split(':')[1];
-    if (tier === 'easy' || tier === 'medium' || tier === 'hard') {
-      xp += xpForFirstClear(tier);
-    }
+    const [mode, tier, rawId] = key.split(':');
+    const stageId = Number(rawId);
+    if (
+      !validModes.has(mode) ||
+      !Number.isInteger(stageId) ||
+      stageId < 1 ||
+      stageId > 360 ||
+      (tier !== 'easy' && tier !== 'medium' && tier !== 'hard')
+    ) continue;
+    xp += xpForFirstClear(tier);
   }
   return Math.min(MAX_CAREER_XP, xp);
 }
