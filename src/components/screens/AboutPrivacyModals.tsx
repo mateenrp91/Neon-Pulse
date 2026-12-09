@@ -35,9 +35,12 @@ export const AboutGameModal: React.FC<{
 
         <div className="space-y-4 text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
           <div className="game-subcard p-4 flex items-center justify-between gap-3">
-            <div>
-              <div className="font-display font-black text-xl tracking-wide text-slate-900 dark:text-white">{isFa ? 'نومورا' : 'NOMORA'}</div>
-              <div className="text-xs text-slate-600 dark:text-slate-400">{isFa ? 'بازی تمرکز، حافظه و واکنش' : 'Focus, Memory & Reflex Arcade'}</div>
+            <div className="flex items-center gap-3">
+              <img src="/nomora-logo.webp" alt="Nomora" className="w-14 h-14 rounded-xl object-contain bg-slate-950" />
+              <div>
+                <div className="font-display font-black text-xl tracking-wide text-slate-900 dark:text-white">{isFa ? 'نومورا' : 'NOMORA'}</div>
+                <div className="text-xs text-slate-600 dark:text-slate-400">{isFa ? 'بازی تمرکز، حافظه و واکنش' : 'Focus, Memory & Reflex Arcade'}</div>
+              </div>
             </div>
             <div className="font-mono-num text-xs font-black text-cyan-700 dark:text-[#00FFD1] shrink-0">{isFa ? `نسخه ${formatDigits('1.0.0', 'fa')}` : 'v1.0.0'}</div>
           </div>
@@ -72,7 +75,7 @@ export const AboutGameModal: React.FC<{
 
           <div className="game-subcard p-4 space-y-1.5 text-xs">
             <div className="font-bold text-slate-900 dark:text-white flex items-center gap-2"><Mail className="w-4 h-4 text-pink-600 dark:text-[#F82D97]" /><span>{isFa ? 'توسعه‌دهنده و پشتیبانی' : 'Developer & Support'}</span></div>
-            <p className="text-slate-600 dark:text-slate-300">{isFa ? 'ساخته شده توسط کایروگیم (متین). در صورت هر گونه پیشنهاد و انتقاد با ایمیل زیر پیام بدید:' : 'Made by KairoGame (Matin). For any suggestions or feedback, email us below:'}</p>
+            <p className="text-slate-600 dark:text-slate-300">{isFa ? 'در صورت هر گونه پیشنهاد و انتقاد با ایمیل زیر پیام بدید. ساخته شده توسط کایروگیم (متین).' : 'For any suggestions or feedback, email us below. Made by KairoGame (Matin).'}</p>
             <a href="mailto:kairoos.ir@gmail.com" className="text-cyan-700 dark:text-[#00FFD1] underline break-all">kairoos.ir@gmail.com</a>
           </div>
         </div>
