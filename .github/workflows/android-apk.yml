@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   build-android:
-    name: Build installable debug APK
+    name: Build universal Android release APK
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -47,30 +47,36 @@ jobs:
       - name: Sync Capacitor Android project
         run: bunx cap sync android
 
-      - name: Build Android debug APK
+      - name: Build signed release APK
         run: |
           chmod +x android/gradlew
           cd android
-          ./gradlew --no-daemon assembleDebug
+          ./gradlew --no-daemon assembleRelease
+          mkdir -p ../downloads
+          cp app/build/outputs/apk/release/app-release.apk ../downloads/Neon-Pulse-universal.apk
 
-      - name: Upload APK artifact
+      - name: Verify APK output
+        run: |
+          test -s downloads/Neon-Pulse-universal.apk
+          file downloads/Neon-Pulse-universal.apk
+          sha256sum downloads/Neon-Pulse-universal.apk
+
+      - name: Upload universal APK
         uses: actions/upload-artifact@v4
         with:
-          name: Neon-Pulse-Android-debug
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: Neon-Pulse-Android-Universal-Release
+          path: downloads/Neon-Pulse-universal.apk
           if-no-files-found: error
           retention-days: 30
 
       - name: Publish APK into repository
         run: |
-          mkdir -p downloads
-          cp android/app/build/outputs/apk/debug/app-debug.apk downloads/app-debug.apk
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add downloads/app-debug.apk
+          git add downloads/Neon-Pulse-universal.apk
           if git diff --cached --quiet; then
             echo "APK is already up to date."
           else
-            git commit -m "Publish Android debug APK"
+            git commit -m "Publish universal Android release APK"
             git push
           fi
