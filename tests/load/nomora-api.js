@@ -1,9 +1,10 @@
 import http from 'k6/http';
 import { check, sleep } from 'k6';
-import { Rate, Trend } from 'k6/metrics';
+import { Counter, Rate, Trend } from 'k6/metrics';
 
 const failures = new Rate('nomora_request_failures');
 const apiLatency = new Trend('nomora_api_latency', true);
+const statusCodes = new Counter('nomora_http_status_codes');
 const base = (__ENV.BASE_URL || '').replace(/\/$/, '');
 const maxVUs = Math.min(Math.max(parseInt(__ENV.MAX_VUS || '1000', 10), 1), 1000);
 
@@ -38,10 +39,15 @@ const endpoints = [
 export default function () {
   if (!base) throw new Error('BASE_URL is required');
   const path = endpoints[(__VU + __ITER) % endpoints.length];
+  // Each virtual user gets a distinct test IP so the app's per-IP rate limiter
+  // models separate real players rather than treating the whole load generator as one player.
+  const testIp = `10.20.${Math.floor(__VU / 254)}.${(__VU % 254) + 1}`;
   const response = http.get(base + path, {
+    headers: { 'X-Forwarded-For': testIp },
     tags: { endpoint: path.split('?')[0] },
     timeout: '15s',
   });
+  statusCodes.add(1, { status: String(response.status), endpoint: path.split('?')[0] });
   apiLatency.add(response.timings.duration);
   const ok = check(response, {
     'HTTP 200': (r) => r.status === 200,
