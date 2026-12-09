@@ -36,7 +36,7 @@ export const AboutGameModal: React.FC<{
         <div className="space-y-4 text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
           <div className="game-subcard p-4 flex items-center justify-between gap-3">
             <div className="flex items-center gap-3">
-              <img src="/nomora-logo.webp" alt="Nomora" className="w-14 h-14 rounded-xl object-contain bg-slate-950" />
+              <img src="/nomora-logo.webp" alt="Nomora" className="w-14 h-14 object-contain" />
               <div>
                 <div className="font-display font-black text-xl tracking-wide text-slate-900 dark:text-white">{isFa ? 'نومورا' : 'NOMORA'}</div>
                 <div className="text-xs text-slate-600 dark:text-slate-400">{isFa ? 'بازی تمرکز، حافظه و واکنش' : 'Focus, Memory & Reflex Arcade'}</div>
