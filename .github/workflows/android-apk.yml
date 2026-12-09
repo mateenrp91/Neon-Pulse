@@ -43,19 +43,38 @@ jobs:
           from pathlib import Path
           from PIL import Image
           source = Image.open("public/nomora-logo.webp").convert("RGB")
-          for density, size in {
-              "mipmap-mdpi": 48,
-              "mipmap-hdpi": 72,
-              "mipmap-xhdpi": 96,
-              "mipmap-xxhdpi": 144,
-              "mipmap-xxxhdpi": 192,
-          }.items():
+          pixels = source.load()
+          alpha = Image.new("L", source.size)
+          ap = alpha.load()
+          for y in range(source.height):
+              for x in range(source.width):
+                  ap[x, y] = max(0, min(255, int((max(pixels[x, y]) - 4) * 255 / 210)))
+          foreground_source = source.convert("RGBA")
+          foreground_source.putalpha(alpha)
+          foreground_source = foreground_source.crop(alpha.point(lambda value: 255 if value > 5 else 0).getbbox())
+          def fit(size, ratio=0.82):
+              width, height = size
+              scale = min(width * ratio / foreground_source.width, height * ratio / foreground_source.height)
+              icon = foreground_source.resize((int(foreground_source.width * scale), int(foreground_source.height * scale)), Image.Resampling.LANCZOS)
+              canvas = Image.new("RGBA", size, (0, 0, 0, 0))
+              canvas.alpha_composite(icon, ((width - icon.width) // 2, (height - icon.height) // 2))
+              return canvas
+          def legacy(size):
+              canvas = Image.new("RGBA", (size, size), (4, 8, 22, 255))
+              canvas.alpha_composite(fit((size, size)))
+              return canvas.convert("RGB")
+          for density, size, foreground_size in [
+              ("mipmap-mdpi", 48, 108), ("mipmap-hdpi", 72, 162),
+              ("mipmap-xhdpi", 96, 216), ("mipmap-xxhdpi", 144, 324),
+              ("mipmap-xxxhdpi", 192, 432),
+          ]:
               folder = Path("android/app/src/main/res") / density
               folder.mkdir(parents=True, exist_ok=True)
-              icon = source.resize((size, size), Image.Resampling.LANCZOS)
-              for name in ("ic_launcher.png", "ic_launcher_round.png", "ic_launcher_foreground.png"):
-                  icon.save(folder / name, format="PNG", optimize=True)
-          source.resize((512, 512), Image.Resampling.LANCZOS).save("public/favicon.png", format="PNG", optimize=True)
+              legacy(size).save(folder / "ic_launcher.png", optimize=True)
+              legacy(size).save(folder / "ic_launcher_round.png", optimize=True)
+              fit((foreground_size, foreground_size)).save(folder / "ic_launcher_foreground.png", optimize=True)
+          legacy(512).save("store-assets/cafe-bazaar-icon-512.png", optimize=True)
+          legacy(256).save("public/favicon.png", optimize=True)
           PY
 
       - name: Type check
