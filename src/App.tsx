@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { LogOut, ShieldCheck } from 'lucide-react';
 import {
   AvatarConfig,
   DifficultyPlayMode,
@@ -54,6 +55,7 @@ import {
 } from './components/screens/AboutPrivacyModals';
 import { RewardedAdModal } from './components/ads/RewardedAdModal';
 import { ModeTutorialModal } from './components/modals/ModeTutorialModal';
+import { WeeklyLeaderboardModal } from './components/modals/WeeklyLeaderboardModal';
 import {
   AchievementsModal,
   GameSetupModal,
@@ -274,8 +276,6 @@ export function App() {
     showMissionsModal,
     showAchievementsModal,
     showLeaderboardModal,
-    showAccountSyncModal,
-    showAdminDashboard,
     showSettingsModal,
     showAboutModal,
     showPrivacyModal,
@@ -991,41 +991,7 @@ export function App() {
         </div>
       )}
 
-      {save.analyticsConsent === null && !activeSession && (
-        <aside
-          role="dialog"
-          aria-label={isFa ? 'رضایت ارسال آمار ناشناس' : 'Anonymous Analytics Consent'}
-          className="fixed bottom-3 inset-x-3 sm:inset-x-auto sm:end-4 sm:max-w-md z-40 game-panel p-4 border-emerald-500/45 dark:border-[#2EF8A0]/45 shadow-xl space-y-3"
-        >
-          <div className="flex items-start gap-2.5">
-            <ShieldCheck className="w-5 h-5 text-emerald-600 dark:text-[#2EF8A0] shrink-0 mt-0.5" />
-            <div className="text-xs leading-relaxed text-slate-700 dark:text-slate-200">
-              <div className="font-black text-slate-900 dark:text-white mb-0.5">
-                {isFa ? 'بهبود مراحل با آمار کاملاً ناشناس' : 'Help Improve Stages (Optional)'}
-              </div>
-              {isFa
-                ? 'آیا اجازه می‌دهید آمار کاملاً ناشناس مراحل (بدون نام، ایمیل یا شناسه گوشی) برای بهبود سختی بازی ارسال شود؟ پیش‌فرض غیرفعال است.'
-                : 'Allow anonymous stage difficulty metrics (zero personal data)? Analytics stay off unless you opt in.'}
-            </div>
-          </div>
-          <div className="flex items-center justify-end gap-2">
-            <button
-              type="button"
-              onClick={() => updateSave({ analyticsConsent: false })}
-              className="min-h-[40px] px-3 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200"
-            >
-              {isFa ? 'خیر، فقط محلی' : 'Decline'}
-            </button>
-            <button
-              type="button"
-              onClick={() => updateSave({ analyticsConsent: true })}
-              className="min-h-[40px] px-3.5 py-1.5 rounded-xl bg-emerald-600 dark:bg-[#2EF8A0] text-white dark:text-slate-950 text-xs font-black"
-            >
-              {isFa ? 'پذیرش آمار ناشناس' : 'Allow Anonymous'}
-            </button>
-          </div>
-        </aside>
-      )}
+
     </ErrorBoundary>
   );
 }
