@@ -24,6 +24,11 @@ import type {
   SessionTelemetry,
 } from '../src/types/game.ts';
 
+import { validateScoreSubmission } from '../src/engines/edge/scoreValidation.ts';
+import { validateRunSubmission } from '../src/engines/leaderboard/antiCheatEngine.ts';
+import { validateAndApplyRewardTransaction } from '../src/engines/ads/rewardedAdEngine.ts';
+import { createFreshSave } from '../src/services/storage/migration.ts';
+
 const modes: GameMode[] = [
   'number_rush',
   'shadow_memory',
@@ -406,7 +411,7 @@ test('50 players exercise wins, timeouts, anti-cheat rejection, and rewarded-ad 
   console.log(JSON.stringify({
     players: PLAYERS,
     validatedWins: acceptedWins,
-    validatedTimeouts,
+    validatedTimeouts: acceptedTimeouts,
     rejectedTamperedScores: rejectedTampering,
     grantedAdRewards: grantedRewards,
     duplicateRewardsBlocked: rejectedDuplicateRewards,
