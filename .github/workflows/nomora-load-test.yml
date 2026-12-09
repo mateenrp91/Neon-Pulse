@@ -55,8 +55,8 @@ jobs:
           docker run --rm \
             -e BASE_URL -e MAX_VUS \
             -v "$GITHUB_WORKSPACE/tests/load:/scripts:ro" \
-            grafana/k6:latest run /scripts/nomora-api.js \
-            --summary-export=/tmp/summary.json | tee k6-output.txt
+            -v "$RUNNER_TEMP/k6:/out" \
+            grafana/k6:latest run --summary-export=/out/summary.json /scripts/nomora-api.js | tee k6-output.txt
       - name: Upload load-test report
         if: always()
         uses: actions/upload-artifact@v4
