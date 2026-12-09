@@ -496,7 +496,7 @@ export const MainDashboard: React.FC<MainDashboardProps> = ({
                         {formatDigits(xpInfo.level, save.language)}
                       </span>
                     </div>
-                  </div>
+                  </button>
                 </div>
 
                 {/* Level XP progress: opens the detailed My Stats view */}
@@ -519,7 +519,7 @@ export const MainDashboard: React.FC<MainDashboardProps> = ({
                         style={{ width: `${xpPct}%` }}
                       />
                     </div>
-                  </div>
+                  </button>
                 </div>
               </div>
 
@@ -699,7 +699,7 @@ export const MainDashboard: React.FC<MainDashboardProps> = ({
                               {info.title}
                             </div>
                             <div className="text-xs sm:text-sm text-slate-700 dark:text-slate-200 line-clamp-2 mt-1 font-semibold text-center max-w-[28rem] mx-auto">
-                              {info.short}
+                              {info.desc}
                             </div>
                           </div>
                         </div>
