@@ -35,6 +35,29 @@ jobs:
       - name: Install dependencies
         run: bun install --frozen-lockfile
 
+      - name: Prepare Nomora logo and Android launcher icons
+        run: |
+          base64 -d store-assets/nomora-logo.webp.b64 > public/nomora-logo.webp
+          python3 -m pip install --user pillow
+          python3 - <<'PY'
+          from pathlib import Path
+          from PIL import Image
+          source = Image.open("public/nomora-logo.webp").convert("RGB")
+          for density, size in {
+              "mipmap-mdpi": 48,
+              "mipmap-hdpi": 72,
+              "mipmap-xhdpi": 96,
+              "mipmap-xxhdpi": 144,
+              "mipmap-xxxhdpi": 192,
+          }.items():
+              folder = Path("android/app/src/main/res") / density
+              folder.mkdir(parents=True, exist_ok=True)
+              icon = source.resize((size, size), Image.Resampling.LANCZOS)
+              for name in ("ic_launcher.png", "ic_launcher_round.png", "ic_launcher_foreground.png"):
+                  icon.save(folder / name, format="PNG", optimize=True)
+          source.resize((512, 512), Image.Resampling.LANCZOS).save("public/favicon.png", format="PNG", optimize=True)
+          PY
+
       - name: Type check
         run: bun run lint
 
