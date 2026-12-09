@@ -676,11 +676,11 @@ export const MainDashboard: React.FC<MainDashboardProps> = ({
 
                           <div className="min-w-0 flex-1">
                             <div
-                              className={`font-display text-xl sm:text-2xl font-black tracking-tight ${item.accentText}`}
+                              className={`font-display text-2xl sm:text-3xl font-black tracking-tight ${item.accentText}`}
                             >
                               {info.title}
                             </div>
-                            <div className="text-[10px] sm:text-[11px] text-slate-700 dark:text-slate-200 line-clamp-1 mt-1 font-medium text-center max-w-[28rem] mx-auto">
+                            <div className="text-[9px] sm:text-[10px] text-slate-700 dark:text-slate-200 line-clamp-1 mt-1 font-medium text-center max-w-[28rem] mx-auto">
                               {info.desc}
                             </div>
                           </div>
