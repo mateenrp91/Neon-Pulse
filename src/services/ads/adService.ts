@@ -1,4 +1,5 @@
 import { RewardedAdPlacement, UserGameSave } from '../../types/game';
+import { TapsellRewardedAdAdapter } from './tapsellRewardedAdapter';
 import {
   DEFAULT_AD_CONFIG,
   RewardedAdAdapter,
@@ -108,7 +109,7 @@ const META_ENV =
 const IS_PROD_BUILD = META_ENV?.PROD === true;
 
 class AdService {
-  private adapter: RewardedAdAdapter = new UnconfiguredProductionAdAdapter();
+  private adapter: RewardedAdAdapter = new TapsellRewardedAdAdapter();
   private config: RewardedAdConfig = {
     ...DEFAULT_AD_CONFIG,
     testMode: !IS_PROD_BUILD && META_ENV?.VITE_AD_TEST_MODE === 'true',

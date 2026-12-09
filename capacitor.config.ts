@@ -2,7 +2,7 @@ import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
   appId: 'ir.neonpulse.numberrush',
-  appName: 'Neon Pulse',
+  appName: 'Nomora',
   webDir: 'dist',
   android: {
     allowMixedContent: false,
