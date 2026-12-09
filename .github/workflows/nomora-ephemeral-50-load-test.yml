@@ -2,6 +2,8 @@ name: Nomora ephemeral 50-user load test
 
 on:
   workflow_dispatch:
+  push:
+    branches: [qa/ephemeral-50-user-load]
 
 permissions:
   contents: read
