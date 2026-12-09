@@ -70,9 +70,9 @@ on:
         type: boolean
         default: false
       replay_path:
-        description: "Experimental, Android: after each agent, replay its path on the same phone with no model (docs/replay.md)"
+        description: "Android: replay each agent-discovered path with Maestro after exploration (docs/replay.md)"
         type: boolean
-        default: false
+        default: true
       map:
         description: "Experimental, Android: map every screen. robot = no model, free; robot+agent = an agent only for the forms the robot could not pass; robot+haiku = the same, Haiku first and your model only if Haiku opens nothing new; changes = no model, what changed since traces/<app>/map.json, and the kept traces of replay_traces replayed once (docs/dashboard.md). Use one persona: its phone settings are kept"
         type: choice
