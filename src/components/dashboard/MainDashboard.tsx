@@ -498,12 +498,12 @@ export const MainDashboard: React.FC<MainDashboardProps> = ({
                     <div className="flex items-center justify-between text-xs font-mono-num font-bold text-slate-700 dark:text-slate-200">
                       <span className="truncate">
                         {isFa
-                          ? `تجربه سطح ${formatDigits(xpInfo.level, save.language)}`
+                          ? `پیشرفت سطح ${formatDigits(xpInfo.level, save.language)}`
                           : `Rank XP · Lv.${xpInfo.level}`}
                       </span>
                       <span className="text-cyan-800 dark:text-[#00FFD1] shrink-0">
-                        {formatDigits(xpInfo.currentLevelXp, save.language)} /{' '}
-                        {formatDigits(xpInfo.nextLevelXp, save.language)} XP
+                        {formatDigits(Math.floor(xpInfo.currentLevelXp), save.language)} از{' '}
+                        {formatDigits(Math.ceil(xpInfo.nextLevelXp), save.language)} XP
                       </span>
                     </div>
                     <div className="h-2 w-full rounded-sm bg-slate-200 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 overflow-hidden">
