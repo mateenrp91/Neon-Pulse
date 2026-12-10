@@ -101,6 +101,12 @@ jobs:
           keyPassword=$ANDROID_KEY_PASSWORD
           EOF
           chmod 600 android/nomora-release.jks android/keystore.properties
+          keytool -list -v -keystore android/nomora-release.jks -storepass "$ANDROID_KEYSTORE_PASSWORD" -alias "$ANDROID_KEY_ALIAS" > /tmp/nomora-signing-cert.txt
+          if grep -qi 'Android Debug' /tmp/nomora-signing-cert.txt; then
+            echo "ERROR: Debug certificate detected. A dedicated release keystore is required."
+            exit 1
+          fi
+          grep -E 'Alias name:|Owner:|Issuer:' /tmp/nomora-signing-cert.txt
 
       - name: Build signed release APK
         run: |
@@ -109,6 +115,13 @@ jobs:
           ./gradlew --no-daemon assembleRelease
           mkdir -p ../downloads
           cp app/build/outputs/apk/release/app-release.apk ../downloads/Nomora-universal.apk
+          APKSIGNER=$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -n 1)
+          test -x "$APKSIGNER"
+          "$APKSIGNER" verify --verbose --print-certs ../downloads/Nomora-universal.apk | tee /tmp/nomora-apk-signature.txt
+          if grep -qi 'Android Debug' /tmp/nomora-apk-signature.txt; then
+            echo "ERROR: APK is signed with the Android debug certificate."
+            exit 1
+          fi
 
       - name: Verify APK output
         run: |
