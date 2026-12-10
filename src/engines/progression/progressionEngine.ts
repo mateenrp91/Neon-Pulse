@@ -82,7 +82,7 @@ export function getLevelFromXp(totalXp: number): {
   return {
     level,
     currentLevelXp,
-    nextLevelXp: XP_PER_LEVEL,
+    nextLevelXp: Math.ceil(XP_PER_LEVEL),
     rankEn: rank.en,
     rankFa: rank.fa,
   };
