@@ -38,12 +38,14 @@ jobs:
 
       - name: Prepare Nomora logo and Android launcher icons
         run: |
-          base64 -d store-assets/nomora-logo.webp.b64 > public/nomora-logo.webp
+          # Use the newly uploaded original logo file; do not decode the obsolete Base64 copy.
+          test -s store-assets/nomora-logo.webp
+          cp store-assets/nomora-logo.webp public/nomora-logo.webp
           python3 -m pip install --user pillow
           python3 - <<'PY'
           from pathlib import Path
           from PIL import Image
-          source = Image.open("public/nomora-logo.webp")
+          source = Image.open("store-assets/nomora-logo.webp")
           # Preserve the source image mode, colors, and alpha channel exactly. No added background,
           # recoloring, transparency flattening, foreground extraction, or adaptive mask.
           for density, size in [
