@@ -96,14 +96,12 @@ export const StartScreen: React.FC<StartScreenProps> = ({
 
           <div className="relative z-10 space-y-4">
             {/* Emblem */}
-            <div className="mx-auto w-24 h-24 rounded-3xl border-2 border-cyan-500/65 dark:border-[#00FFD1]/75 p-1 bg-slate-950 shadow-[0_0_28px_rgba(0,255,209,0.28)] overflow-hidden flex items-center justify-center">
-              <img
-                src="/nomora-logo.webp"
-                alt={copy.appTitle}
-                className="w-full h-full object-contain rounded-2xl"
-                draggable={false}
-              />
-            </div>
+            <img
+              src="/nomora-logo.webp"
+              alt={copy.appTitle}
+              className="mx-auto w-24 h-24 object-contain"
+              draggable={false}
+            />
 
             <div className="space-y-1.5">
               <div className="text-[11px] font-bold tracking-wider text-pink-700 dark:text-[#F82D97]">
