@@ -498,12 +498,12 @@ export const MainDashboard: React.FC<MainDashboardProps> = ({
                     <div className="flex items-center justify-between text-xs font-mono-num font-bold text-slate-700 dark:text-slate-200">
                       <span className="truncate">
                         {isFa
-                          ? `تجربه سطح ${formatDigits(xpInfo.level, save.language)}`
+                          ? `پیشرفت سطح ${formatDigits(xpInfo.level, save.language)}`
                           : `Rank XP · Lv.${xpInfo.level}`}
                       </span>
                       <span className="text-cyan-800 dark:text-[#00FFD1] shrink-0">
-                        {formatDigits(xpInfo.currentLevelXp, save.language)} /{' '}
-                        {formatDigits(xpInfo.nextLevelXp, save.language)} XP
+                        {formatDigits(Math.floor(xpInfo.currentLevelXp), save.language)} از{' '}
+                        {formatDigits(Math.ceil(xpInfo.nextLevelXp), save.language)} XP
                       </span>
                     </div>
                     <div className="h-2 w-full rounded-sm bg-slate-200 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 overflow-hidden">
@@ -676,11 +676,11 @@ export const MainDashboard: React.FC<MainDashboardProps> = ({
 
                           <div className="min-w-0 flex-1">
                             <div
-                              className={`font-display text-base sm:text-lg font-black tracking-tight ${item.accentText}`}
+                              className={`font-display text-2xl sm:text-3xl font-black tracking-tight ${item.accentText}`}
                             >
                               {info.title}
                             </div>
-                            <div className="text-xs sm:text-sm text-slate-700 dark:text-slate-200 line-clamp-2 mt-1 font-semibold text-center max-w-[28rem] mx-auto">
+                            <div className="text-[9px] sm:text-[10px] text-slate-700 dark:text-slate-200 line-clamp-1 mt-1 font-medium text-center max-w-[28rem] mx-auto">
                               {info.desc}
                             </div>
                           </div>

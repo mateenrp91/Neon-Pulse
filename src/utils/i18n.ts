@@ -97,27 +97,27 @@ export const TRANSLATIONS = {
       number_rush: {
         title: 'Neon Number Rush',
         short: 'Speed Sequence Arena',
-        desc: 'Clear 12 geometric arenas from square grids to vortex spirals in ascending or reverse order.',
+        desc: 'Find numbers in order.'
       },
       shadow_memory: {
         title: 'Shadow Memory Grid',
         short: 'Stealth Recall Matrix',
-        desc: 'Lock in the glowing sequence before tiles cloak, then clear the board from memory.',
+        desc: 'Remember number positions.'
       },
       sudden_death: {
         title: 'Sudden Death · Time Bomb',
         short: 'Fuse Per Target Tap',
-        desc: 'Defuse every target before the per-tap bomb timer expires.',
+        desc: 'Hit targets before time runs out.'
       },
       color_pulse: {
         title: 'Color Pulse · Even & Odd',
         short: 'Live Polarity Flip',
-        desc: 'Track shifting BLUE (Even) and RED (Odd) energy waves with crisp visual lock-on.',
+        desc: 'Sort even and odd by color.'
       },
       rule_switch: {
         title: 'Rule Switch',
         short: 'Shape & Rule Arena',
-        desc: 'Adapt fast as shape, color, parity, threshold, and range orders evolve mid-stage.',
+        desc: 'Adapt to changing rules.'
       },
     } as Record<GameMode, { title: string; short: string; desc: string }>,
     tiers: {
@@ -235,27 +235,27 @@ export const TRANSLATIONS = {
       number_rush: {
         title: 'شتاب اعداد نئون',
         short: 'اسکن بصری و سرعت',
-        desc: '۱۲ چیدمان هندسی متنوع از جدول مربعی تا گرداب و ساعت شنی را با ترتیب صعودی یا نزولی اسکن کنید.',
+        desc: 'اعداد را به‌ترتیب از ۱ تا ۱۲ پیدا کنید.'
       },
       shadow_memory: {
         title: 'شبکه حافظه سایه',
         short: 'حافظه کاری و یادآوری',
-        desc: 'جایگاه اعداد را قبل از مخفی‌شدن حفظ کرده و با دقت به ترتیب لمس کنید.',
+        desc: 'جای اعداد را به خاطر بسپارید.'
       },
       sudden_death: {
         title: 'مرگ ناگهانی · بمب ساعتی',
         short: 'مهلت محدود برای هر عدد',
-        desc: 'هر عدد بعدی را پیش از پایان زمان فیوز لمس کنید تا بمب منفجر نشود.',
+        desc: 'پیش از پایان زمان، هدف‌ها را بزنید.'
       },
       color_pulse: {
         title: 'پالس رنگ · زوج و فرد',
         short: 'کنترل تکانه و واکنش',
-        desc: 'بر اساس تغییر رنگ آبی (زوج) و قرمز (فرد) همراه با برچسب متنی و آیکون واکنش نشان دهید.',
+        desc: 'زوج و فرد را با رنگ تشخیص دهید.'
       },
       rule_switch: {
         title: 'تغییر قانون',
         short: 'چالش شکل و قانون زنده',
-        desc: 'با تغییر لحظه‌ای قوانین شکل، رنگ، زوج/فرد و بازه اعداد در میانه بازی هوشمندانه واکنش نشان دهید.',
+        desc: 'با تغییر قانون هماهنگ شوید.'
       },
     } as Record<GameMode, { title: string; short: string; desc: string }>,
     tiers: {

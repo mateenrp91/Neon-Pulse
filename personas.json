@@ -108,5 +108,807 @@
       "font_scale": 1,
       "theme": "dark"
     }
+  },
+  {
+    "id": "nomora-01",
+    "platform": "android",
+    "profile": "Persian-speaking brand-new casual player, has never played a number puzzle and needs clear instructions. Give a candid consumer-style opinion, not generic praise.",
+    "goal": "Play Neon Number Rush from its entry screen. Understand the number sequence and speed challenge; complete as many rounds as possible, report where mistakes happen and whether speed feels fair. Try to reach a genuine end state (win, loss or a clear stopping point), then decide whether you would voluntarily replay it. Record exact completion status and what stopped you if incomplete.",
+    "locale": "fa-IR",
+    "geo": [
+      35.6892,
+      51.389
+    ],
+    "device": {
+      "name": "pixel_7 Android 14 Persian RTL",
+      "profile": "pixel_7",
+      "android_api": 34,
+      "font_scale": 1,
+      "theme": "dark"
+    }
+  },
+  {
+    "id": "nomora-02",
+    "platform": "android",
+    "profile": "Persian-speaking patient analytical player, reads every instruction and checks whether rules are internally consistent. Give a candid consumer-style opinion, not generic praise.",
+    "goal": "Play Neon Number Rush from its entry screen. Understand the number sequence and speed challenge; complete as many rounds as possible, report where mistakes happen and whether speed feels fair. Try to reach a genuine end state (win, loss or a clear stopping point), then decide whether you would voluntarily replay it. Record exact completion status and what stopped you if incomplete.",
+    "locale": "fa-IR",
+    "geo": [
+      35.6892,
+      51.389
+    ],
+    "device": {
+      "name": "pixel_8 Android 14 Persian RTL",
+      "profile": "pixel_8",
+      "android_api": 34,
+      "font_scale": 1.15,
+      "theme": "light"
+    }
+  },
+  {
+    "id": "nomora-03",
+    "platform": "android",
+    "profile": "Persian-speaking fast impatient player, taps quickly and dislikes waiting, unclear delays or penalties. Give a candid consumer-style opinion, not generic praise.",
+    "goal": "Play Neon Number Rush from its entry screen. Understand the number sequence and speed challenge; complete as many rounds as possible, report where mistakes happen and whether speed feels fair. Try to reach a genuine end state (win, loss or a clear stopping point), then decide whether you would voluntarily replay it. Record exact completion status and what stopped you if incomplete.",
+    "locale": "fa-IR",
+    "geo": [
+      35.6892,
+      51.389
+    ],
+    "device": {
+      "name": "pixel_6 Android 14 Persian RTL",
+      "profile": "pixel_6",
+      "android_api": 34,
+      "font_scale": 1.3,
+      "theme": "dark"
+    }
+  },
+  {
+    "id": "nomora-04",
+    "platform": "android",
+    "profile": "Persian-speaking easily distracted play style, prefers short rounds, low clutter and immediate feedback; may lose track during long instructions. Give a candid consumer-style opinion, not generic praise.",
+    "goal": "Play Neon Number Rush from its entry screen. Understand the number sequence and speed challenge; complete as many rounds as possible, report where mistakes happen and whether speed feels fair. Try to reach a genuine end state (win, loss or a clear stopping point), then decide whether you would voluntarily replay it. Record exact completion status and what stopped you if incomplete.",
+    "locale": "fa-IR",
+    "geo": [
+      35.6892,
+      51.389
+    ],
+    "device": {
+      "name": "pixel_7 Android 14 Persian RTL",
+      "profile": "pixel_7",
+      "android_api": 34,
+      "font_scale": 0.85,
+      "theme": "light"
+    }
+  },
+  {
+    "id": "nomora-05",
+    "platform": "android",
+    "profile": "Persian-speaking highly competitive player, wants measurable progress, fair scoring and a reason to replay. Give a candid consumer-style opinion, not generic praise.",
+    "goal": "Play Neon Number Rush from its entry screen. Understand the number sequence and speed challenge; complete as many rounds as possible, report where mistakes happen and whether speed feels fair. Try to reach a genuine end state (win, loss or a clear stopping point), then decide whether you would voluntarily replay it. Record exact completion status and what stopped you if incomplete.",
+    "locale": "fa-IR",
+    "geo": [
+      35.6892,
+      51.389
+    ],
+    "device": {
+      "name": "pixel_8 Android 14 Persian RTL",
+      "profile": "pixel_8",
+      "android_api": 34,
+      "font_scale": 1,
+      "theme": "dark"
+    }
+  },
+  {
+    "id": "nomora-06",
+    "platform": "android",
+    "profile": "Persian-speaking low-confidence beginner, hesitates before tapping and needs reassuring, unambiguous feedback. Give a candid consumer-style opinion, not generic praise.",
+    "goal": "Play Neon Number Rush from its entry screen. Understand the number sequence and speed challenge; complete as many rounds as possible, report where mistakes happen and whether speed feels fair. Try to reach a genuine end state (win, loss or a clear stopping point), then decide whether you would voluntarily replay it. Record exact completion status and what stopped you if incomplete.",
+    "locale": "fa-IR",
+    "geo": [
+      35.6892,
+      51.389
+    ],
+    "device": {
+      "name": "pixel_6 Android 14 Persian RTL",
+      "profile": "pixel_6",
+      "android_api": 34,
+      "font_scale": 1.15,
+      "theme": "light"
+    }
+  },
+  {
+    "id": "nomora-07",
+    "platform": "android",
+    "profile": "Persian-speaking experienced puzzle fan, looks for exploits, repetition and meaningful strategic depth. Give a candid consumer-style opinion, not generic praise.",
+    "goal": "Play Neon Number Rush from its entry screen. Understand the number sequence and speed challenge; complete as many rounds as possible, report where mistakes happen and whether speed feels fair. Try to reach a genuine end state (win, loss or a clear stopping point), then decide whether you would voluntarily replay it. Record exact completion status and what stopped you if incomplete.",
+    "locale": "fa-IR",
+    "geo": [
+      35.6892,
+      51.389
+    ],
+    "device": {
+      "name": "pixel_7 Android 14 Persian RTL",
+      "profile": "pixel_7",
+      "android_api": 34,
+      "font_scale": 1.3,
+      "theme": "dark",
+      "reduce_motion": true
+    }
+  },
+  {
+    "id": "nomora-08",
+    "platform": "android",
+    "profile": "Persian-speaking visual simplicity seeker, is sensitive to clutter, animation and small text. Give a candid consumer-style opinion, not generic praise.",
+    "goal": "Play Neon Number Rush from its entry screen. Understand the number sequence and speed challenge; complete as many rounds as possible, report where mistakes happen and whether speed feels fair. Try to reach a genuine end state (win, loss or a clear stopping point), then decide whether you would voluntarily replay it. Record exact completion status and what stopped you if incomplete.",
+    "locale": "fa-IR",
+    "geo": [
+      35.6892,
+      51.389
+    ],
+    "device": {
+      "name": "pixel_8 Android 14 Persian RTL",
+      "profile": "pixel_8",
+      "android_api": 34,
+      "font_scale": 0.85,
+      "theme": "light"
+    }
+  },
+  {
+    "id": "nomora-09",
+    "platform": "android",
+    "profile": "Persian-speaking one-handed phone user, uses the app with one thumb and notices awkward touch targets. Give a candid consumer-style opinion, not generic praise.",
+    "goal": "Play Neon Number Rush from its entry screen. Understand the number sequence and speed challenge; complete as many rounds as possible, report where mistakes happen and whether speed feels fair. Try to reach a genuine end state (win, loss or a clear stopping point), then decide whether you would voluntarily replay it. Record exact completion status and what stopped you if incomplete.",
+    "locale": "fa-IR",
+    "geo": [
+      35.6892,
+      51.389
+    ],
+    "device": {
+      "name": "pixel_6 Android 14 Persian RTL",
+      "profile": "pixel_6",
+      "android_api": 34,
+      "font_scale": 1,
+      "theme": "dark"
+    }
+  },
+  {
+    "id": "nomora-10",
+    "platform": "android",
+    "profile": "English-speaking returning casual player, judges whether the game is worth opening again tomorrow. Give a candid consumer-style opinion, not generic praise.",
+    "goal": "Play Shadow Memory Grid from its entry screen. Memorize the shown grid, reproduce it, and try multiple rounds; report memory load, clarity, fairness and frustration. Try to reach a genuine end state (win, loss or a clear stopping point), then decide whether you would voluntarily replay it. Record exact completion status and what stopped you if incomplete.",
+    "locale": "en-US",
+    "geo": [
+      37.7749,
+      -122.4194
+    ],
+    "device": {
+      "name": "pixel_7 Android 14 English",
+      "profile": "pixel_7",
+      "android_api": 34,
+      "font_scale": 1.15,
+      "theme": "light"
+    }
+  },
+  {
+    "id": "nomora-11",
+    "platform": "android",
+    "profile": "Persian-speaking brand-new casual player, has never played a number puzzle and needs clear instructions. Give a candid consumer-style opinion, not generic praise.",
+    "goal": "Play Shadow Memory Grid from its entry screen. Memorize the shown grid, reproduce it, and try multiple rounds; report memory load, clarity, fairness and frustration. Try to reach a genuine end state (win, loss or a clear stopping point), then decide whether you would voluntarily replay it. Record exact completion status and what stopped you if incomplete.",
+    "locale": "fa-IR",
+    "geo": [
+      35.6892,
+      51.389
+    ],
+    "device": {
+      "name": "pixel_8 Android 14 Persian RTL",
+      "profile": "pixel_8",
+      "android_api": 34,
+      "font_scale": 1.3,
+      "theme": "dark",
+      "network": "slow"
+    }
+  },
+  {
+    "id": "nomora-12",
+    "platform": "android",
+    "profile": "Persian-speaking patient analytical player, reads every instruction and checks whether rules are internally consistent. Give a candid consumer-style opinion, not generic praise.",
+    "goal": "Play Shadow Memory Grid from its entry screen. Memorize the shown grid, reproduce it, and try multiple rounds; report memory load, clarity, fairness and frustration. Try to reach a genuine end state (win, loss or a clear stopping point), then decide whether you would voluntarily replay it. Record exact completion status and what stopped you if incomplete.",
+    "locale": "fa-IR",
+    "geo": [
+      35.6892,
+      51.389
+    ],
+    "device": {
+      "name": "pixel_6 Android 14 Persian RTL",
+      "profile": "pixel_6",
+      "android_api": 34,
+      "font_scale": 0.85,
+      "theme": "light"
+    }
+  },
+  {
+    "id": "nomora-13",
+    "platform": "android",
+    "profile": "Persian-speaking fast impatient player, taps quickly and dislikes waiting, unclear delays or penalties. Give a candid consumer-style opinion, not generic praise.",
+    "goal": "Play Shadow Memory Grid from its entry screen. Memorize the shown grid, reproduce it, and try multiple rounds; report memory load, clarity, fairness and frustration. Try to reach a genuine end state (win, loss or a clear stopping point), then decide whether you would voluntarily replay it. Record exact completion status and what stopped you if incomplete.",
+    "locale": "fa-IR",
+    "geo": [
+      35.6892,
+      51.389
+    ],
+    "device": {
+      "name": "pixel_7 Android 14 Persian RTL",
+      "profile": "pixel_7",
+      "android_api": 34,
+      "font_scale": 1,
+      "theme": "dark"
+    }
+  },
+  {
+    "id": "nomora-14",
+    "platform": "android",
+    "profile": "Persian-speaking easily distracted play style, prefers short rounds, low clutter and immediate feedback; may lose track during long instructions. Give a candid consumer-style opinion, not generic praise.",
+    "goal": "Play Shadow Memory Grid from its entry screen. Memorize the shown grid, reproduce it, and try multiple rounds; report memory load, clarity, fairness and frustration. Try to reach a genuine end state (win, loss or a clear stopping point), then decide whether you would voluntarily replay it. Record exact completion status and what stopped you if incomplete.",
+    "locale": "fa-IR",
+    "geo": [
+      35.6892,
+      51.389
+    ],
+    "device": {
+      "name": "pixel_8 Android 14 Persian RTL",
+      "profile": "pixel_8",
+      "android_api": 34,
+      "font_scale": 1.15,
+      "theme": "light",
+      "reduce_motion": true
+    }
+  },
+  {
+    "id": "nomora-15",
+    "platform": "android",
+    "profile": "Persian-speaking highly competitive player, wants measurable progress, fair scoring and a reason to replay. Give a candid consumer-style opinion, not generic praise.",
+    "goal": "Play Shadow Memory Grid from its entry screen. Memorize the shown grid, reproduce it, and try multiple rounds; report memory load, clarity, fairness and frustration. Try to reach a genuine end state (win, loss or a clear stopping point), then decide whether you would voluntarily replay it. Record exact completion status and what stopped you if incomplete.",
+    "locale": "fa-IR",
+    "geo": [
+      35.6892,
+      51.389
+    ],
+    "device": {
+      "name": "pixel_6 Android 14 Persian RTL",
+      "profile": "pixel_6",
+      "android_api": 34,
+      "font_scale": 1.3,
+      "theme": "dark"
+    }
+  },
+  {
+    "id": "nomora-16",
+    "platform": "android",
+    "profile": "Persian-speaking low-confidence beginner, hesitates before tapping and needs reassuring, unambiguous feedback. Give a candid consumer-style opinion, not generic praise.",
+    "goal": "Play Shadow Memory Grid from its entry screen. Memorize the shown grid, reproduce it, and try multiple rounds; report memory load, clarity, fairness and frustration. Try to reach a genuine end state (win, loss or a clear stopping point), then decide whether you would voluntarily replay it. Record exact completion status and what stopped you if incomplete.",
+    "locale": "fa-IR",
+    "geo": [
+      35.6892,
+      51.389
+    ],
+    "device": {
+      "name": "pixel_7 Android 14 Persian RTL",
+      "profile": "pixel_7",
+      "android_api": 34,
+      "font_scale": 0.85,
+      "theme": "light"
+    }
+  },
+  {
+    "id": "nomora-17",
+    "platform": "android",
+    "profile": "Persian-speaking experienced puzzle fan, looks for exploits, repetition and meaningful strategic depth. Give a candid consumer-style opinion, not generic praise.",
+    "goal": "Play Shadow Memory Grid from its entry screen. Memorize the shown grid, reproduce it, and try multiple rounds; report memory load, clarity, fairness and frustration. Try to reach a genuine end state (win, loss or a clear stopping point), then decide whether you would voluntarily replay it. Record exact completion status and what stopped you if incomplete.",
+    "locale": "fa-IR",
+    "geo": [
+      35.6892,
+      51.389
+    ],
+    "device": {
+      "name": "pixel_8 Android 14 Persian RTL",
+      "profile": "pixel_8",
+      "android_api": 34,
+      "font_scale": 1,
+      "theme": "dark"
+    }
+  },
+  {
+    "id": "nomora-18",
+    "platform": "android",
+    "profile": "Persian-speaking visual simplicity seeker, is sensitive to clutter, animation and small text. Give a candid consumer-style opinion, not generic praise.",
+    "goal": "Play Shadow Memory Grid from its entry screen. Memorize the shown grid, reproduce it, and try multiple rounds; report memory load, clarity, fairness and frustration. Try to reach a genuine end state (win, loss or a clear stopping point), then decide whether you would voluntarily replay it. Record exact completion status and what stopped you if incomplete.",
+    "locale": "fa-IR",
+    "geo": [
+      35.6892,
+      51.389
+    ],
+    "device": {
+      "name": "pixel_6 Android 14 Persian RTL",
+      "profile": "pixel_6",
+      "android_api": 34,
+      "font_scale": 1.15,
+      "theme": "light"
+    }
+  },
+  {
+    "id": "nomora-19",
+    "platform": "android",
+    "profile": "Persian-speaking one-handed phone user, uses the app with one thumb and notices awkward touch targets. Give a candid consumer-style opinion, not generic praise.",
+    "goal": "Play Sudden Death from its entry screen. Play until failure or completion; assess timer pressure, restart behavior, fairness and whether challenge feels exciting or punishing. Try to reach a genuine end state (win, loss or a clear stopping point), then decide whether you would voluntarily replay it. Record exact completion status and what stopped you if incomplete.",
+    "locale": "fa-IR",
+    "geo": [
+      35.6892,
+      51.389
+    ],
+    "device": {
+      "name": "pixel_7 Android 14 Persian RTL",
+      "profile": "pixel_7",
+      "android_api": 34,
+      "font_scale": 1.3,
+      "theme": "dark"
+    }
+  },
+  {
+    "id": "nomora-20",
+    "platform": "android",
+    "profile": "English-speaking returning casual player, judges whether the game is worth opening again tomorrow. Give a candid consumer-style opinion, not generic praise.",
+    "goal": "Play Sudden Death from its entry screen. Play until failure or completion; assess timer pressure, restart behavior, fairness and whether challenge feels exciting or punishing. Try to reach a genuine end state (win, loss or a clear stopping point), then decide whether you would voluntarily replay it. Record exact completion status and what stopped you if incomplete.",
+    "locale": "en-US",
+    "geo": [
+      37.7749,
+      -122.4194
+    ],
+    "device": {
+      "name": "pixel_8 Android 14 English",
+      "profile": "pixel_8",
+      "android_api": 34,
+      "font_scale": 0.85,
+      "theme": "light"
+    }
+  },
+  {
+    "id": "nomora-21",
+    "platform": "android",
+    "profile": "Persian-speaking brand-new casual player, has never played a number puzzle and needs clear instructions. Give a candid consumer-style opinion, not generic praise.",
+    "goal": "Play Sudden Death from its entry screen. Play until failure or completion; assess timer pressure, restart behavior, fairness and whether challenge feels exciting or punishing. Try to reach a genuine end state (win, loss or a clear stopping point), then decide whether you would voluntarily replay it. Record exact completion status and what stopped you if incomplete.",
+    "locale": "fa-IR",
+    "geo": [
+      35.6892,
+      51.389
+    ],
+    "device": {
+      "name": "pixel_6 Android 14 Persian RTL",
+      "profile": "pixel_6",
+      "android_api": 34,
+      "font_scale": 1,
+      "theme": "dark",
+      "reduce_motion": true
+    }
+  },
+  {
+    "id": "nomora-22",
+    "platform": "android",
+    "profile": "Persian-speaking patient analytical player, reads every instruction and checks whether rules are internally consistent. Give a candid consumer-style opinion, not generic praise.",
+    "goal": "Play Sudden Death from its entry screen. Play until failure or completion; assess timer pressure, restart behavior, fairness and whether challenge feels exciting or punishing. Try to reach a genuine end state (win, loss or a clear stopping point), then decide whether you would voluntarily replay it. Record exact completion status and what stopped you if incomplete.",
+    "locale": "fa-IR",
+    "geo": [
+      35.6892,
+      51.389
+    ],
+    "device": {
+      "name": "pixel_7 Android 14 Persian RTL",
+      "profile": "pixel_7",
+      "android_api": 34,
+      "font_scale": 1.15,
+      "theme": "light",
+      "network": "slow"
+    }
+  },
+  {
+    "id": "nomora-23",
+    "platform": "android",
+    "profile": "Persian-speaking fast impatient player, taps quickly and dislikes waiting, unclear delays or penalties. Give a candid consumer-style opinion, not generic praise.",
+    "goal": "Play Sudden Death from its entry screen. Play until failure or completion; assess timer pressure, restart behavior, fairness and whether challenge feels exciting or punishing. Try to reach a genuine end state (win, loss or a clear stopping point), then decide whether you would voluntarily replay it. Record exact completion status and what stopped you if incomplete.",
+    "locale": "fa-IR",
+    "geo": [
+      35.6892,
+      51.389
+    ],
+    "device": {
+      "name": "pixel_8 Android 14 Persian RTL",
+      "profile": "pixel_8",
+      "android_api": 34,
+      "font_scale": 1.3,
+      "theme": "dark"
+    }
+  },
+  {
+    "id": "nomora-24",
+    "platform": "android",
+    "profile": "Persian-speaking easily distracted play style, prefers short rounds, low clutter and immediate feedback; may lose track during long instructions. Give a candid consumer-style opinion, not generic praise.",
+    "goal": "Play Sudden Death from its entry screen. Play until failure or completion; assess timer pressure, restart behavior, fairness and whether challenge feels exciting or punishing. Try to reach a genuine end state (win, loss or a clear stopping point), then decide whether you would voluntarily replay it. Record exact completion status and what stopped you if incomplete.",
+    "locale": "fa-IR",
+    "geo": [
+      35.6892,
+      51.389
+    ],
+    "device": {
+      "name": "pixel_6 Android 14 Persian RTL",
+      "profile": "pixel_6",
+      "android_api": 34,
+      "font_scale": 0.85,
+      "theme": "light"
+    }
+  },
+  {
+    "id": "nomora-25",
+    "platform": "android",
+    "profile": "Persian-speaking highly competitive player, wants measurable progress, fair scoring and a reason to replay. Give a candid consumer-style opinion, not generic praise.",
+    "goal": "Play Sudden Death from its entry screen. Play until failure or completion; assess timer pressure, restart behavior, fairness and whether challenge feels exciting or punishing. Try to reach a genuine end state (win, loss or a clear stopping point), then decide whether you would voluntarily replay it. Record exact completion status and what stopped you if incomplete.",
+    "locale": "fa-IR",
+    "geo": [
+      35.6892,
+      51.389
+    ],
+    "device": {
+      "name": "pixel_7 Android 14 Persian RTL",
+      "profile": "pixel_7",
+      "android_api": 34,
+      "font_scale": 1,
+      "theme": "dark"
+    }
+  },
+  {
+    "id": "nomora-26",
+    "platform": "android",
+    "profile": "Persian-speaking low-confidence beginner, hesitates before tapping and needs reassuring, unambiguous feedback. Give a candid consumer-style opinion, not generic praise.",
+    "goal": "Play Sudden Death from its entry screen. Play until failure or completion; assess timer pressure, restart behavior, fairness and whether challenge feels exciting or punishing. Try to reach a genuine end state (win, loss or a clear stopping point), then decide whether you would voluntarily replay it. Record exact completion status and what stopped you if incomplete.",
+    "locale": "fa-IR",
+    "geo": [
+      35.6892,
+      51.389
+    ],
+    "device": {
+      "name": "pixel_8 Android 14 Persian RTL",
+      "profile": "pixel_8",
+      "android_api": 34,
+      "font_scale": 1.15,
+      "theme": "light"
+    }
+  },
+  {
+    "id": "nomora-27",
+    "platform": "android",
+    "profile": "Persian-speaking experienced puzzle fan, looks for exploits, repetition and meaningful strategic depth. Give a candid consumer-style opinion, not generic praise.",
+    "goal": "Play Sudden Death from its entry screen. Play until failure or completion; assess timer pressure, restart behavior, fairness and whether challenge feels exciting or punishing. Try to reach a genuine end state (win, loss or a clear stopping point), then decide whether you would voluntarily replay it. Record exact completion status and what stopped you if incomplete.",
+    "locale": "fa-IR",
+    "geo": [
+      35.6892,
+      51.389
+    ],
+    "device": {
+      "name": "pixel_6 Android 14 Persian RTL",
+      "profile": "pixel_6",
+      "android_api": 34,
+      "font_scale": 1.3,
+      "theme": "dark"
+    }
+  },
+  {
+    "id": "nomora-28",
+    "platform": "android",
+    "profile": "Persian-speaking visual simplicity seeker, is sensitive to clutter, animation and small text. Give a candid consumer-style opinion, not generic praise.",
+    "goal": "Play Color Pulse from its entry screen. Follow the color/number rule without relying on color alone; check accessibility, rule clarity, errors and perceived mental effort. Try to reach a genuine end state (win, loss or a clear stopping point), then decide whether you would voluntarily replay it. Record exact completion status and what stopped you if incomplete.",
+    "locale": "fa-IR",
+    "geo": [
+      35.6892,
+      51.389
+    ],
+    "device": {
+      "name": "pixel_7 Android 14 Persian RTL",
+      "profile": "pixel_7",
+      "android_api": 34,
+      "font_scale": 0.85,
+      "theme": "light",
+      "reduce_motion": true
+    }
+  },
+  {
+    "id": "nomora-29",
+    "platform": "android",
+    "profile": "Persian-speaking one-handed phone user, uses the app with one thumb and notices awkward touch targets. Give a candid consumer-style opinion, not generic praise.",
+    "goal": "Play Color Pulse from its entry screen. Follow the color/number rule without relying on color alone; check accessibility, rule clarity, errors and perceived mental effort. Try to reach a genuine end state (win, loss or a clear stopping point), then decide whether you would voluntarily replay it. Record exact completion status and what stopped you if incomplete.",
+    "locale": "fa-IR",
+    "geo": [
+      35.6892,
+      51.389
+    ],
+    "device": {
+      "name": "pixel_8 Android 14 Persian RTL",
+      "profile": "pixel_8",
+      "android_api": 34,
+      "font_scale": 1,
+      "theme": "dark"
+    }
+  },
+  {
+    "id": "nomora-30",
+    "platform": "android",
+    "profile": "English-speaking returning casual player, judges whether the game is worth opening again tomorrow. Give a candid consumer-style opinion, not generic praise.",
+    "goal": "Play Color Pulse from its entry screen. Follow the color/number rule without relying on color alone; check accessibility, rule clarity, errors and perceived mental effort. Try to reach a genuine end state (win, loss or a clear stopping point), then decide whether you would voluntarily replay it. Record exact completion status and what stopped you if incomplete.",
+    "locale": "en-US",
+    "geo": [
+      37.7749,
+      -122.4194
+    ],
+    "device": {
+      "name": "pixel_6 Android 14 English",
+      "profile": "pixel_6",
+      "android_api": 34,
+      "font_scale": 1.15,
+      "theme": "light"
+    }
+  },
+  {
+    "id": "nomora-31",
+    "platform": "android",
+    "profile": "Persian-speaking brand-new casual player, has never played a number puzzle and needs clear instructions. Give a candid consumer-style opinion, not generic praise.",
+    "goal": "Play Color Pulse from its entry screen. Follow the color/number rule without relying on color alone; check accessibility, rule clarity, errors and perceived mental effort. Try to reach a genuine end state (win, loss or a clear stopping point), then decide whether you would voluntarily replay it. Record exact completion status and what stopped you if incomplete.",
+    "locale": "fa-IR",
+    "geo": [
+      35.6892,
+      51.389
+    ],
+    "device": {
+      "name": "pixel_7 Android 14 Persian RTL",
+      "profile": "pixel_7",
+      "android_api": 34,
+      "font_scale": 1.3,
+      "theme": "dark"
+    }
+  },
+  {
+    "id": "nomora-32",
+    "platform": "android",
+    "profile": "Persian-speaking patient analytical player, reads every instruction and checks whether rules are internally consistent. Give a candid consumer-style opinion, not generic praise.",
+    "goal": "Play Color Pulse from its entry screen. Follow the color/number rule without relying on color alone; check accessibility, rule clarity, errors and perceived mental effort. Try to reach a genuine end state (win, loss or a clear stopping point), then decide whether you would voluntarily replay it. Record exact completion status and what stopped you if incomplete.",
+    "locale": "fa-IR",
+    "geo": [
+      35.6892,
+      51.389
+    ],
+    "device": {
+      "name": "pixel_8 Android 14 Persian RTL",
+      "profile": "pixel_8",
+      "android_api": 34,
+      "font_scale": 0.85,
+      "theme": "light"
+    }
+  },
+  {
+    "id": "nomora-33",
+    "platform": "android",
+    "profile": "Persian-speaking fast impatient player, taps quickly and dislikes waiting, unclear delays or penalties. Give a candid consumer-style opinion, not generic praise.",
+    "goal": "Play Color Pulse from its entry screen. Follow the color/number rule without relying on color alone; check accessibility, rule clarity, errors and perceived mental effort. Try to reach a genuine end state (win, loss or a clear stopping point), then decide whether you would voluntarily replay it. Record exact completion status and what stopped you if incomplete.",
+    "locale": "fa-IR",
+    "geo": [
+      35.6892,
+      51.389
+    ],
+    "device": {
+      "name": "pixel_6 Android 14 Persian RTL",
+      "profile": "pixel_6",
+      "android_api": 34,
+      "font_scale": 1,
+      "theme": "dark",
+      "network": "slow"
+    }
+  },
+  {
+    "id": "nomora-34",
+    "platform": "android",
+    "profile": "Persian-speaking easily distracted play style, prefers short rounds, low clutter and immediate feedback; may lose track during long instructions. Give a candid consumer-style opinion, not generic praise.",
+    "goal": "Play Color Pulse from its entry screen. Follow the color/number rule without relying on color alone; check accessibility, rule clarity, errors and perceived mental effort. Try to reach a genuine end state (win, loss or a clear stopping point), then decide whether you would voluntarily replay it. Record exact completion status and what stopped you if incomplete.",
+    "locale": "fa-IR",
+    "geo": [
+      35.6892,
+      51.389
+    ],
+    "device": {
+      "name": "pixel_7 Android 14 Persian RTL",
+      "profile": "pixel_7",
+      "android_api": 34,
+      "font_scale": 1.15,
+      "theme": "light"
+    }
+  },
+  {
+    "id": "nomora-35",
+    "platform": "android",
+    "profile": "Persian-speaking highly competitive player, wants measurable progress, fair scoring and a reason to replay. Give a candid consumer-style opinion, not generic praise.",
+    "goal": "Play Color Pulse from its entry screen. Follow the color/number rule without relying on color alone; check accessibility, rule clarity, errors and perceived mental effort. Try to reach a genuine end state (win, loss or a clear stopping point), then decide whether you would voluntarily replay it. Record exact completion status and what stopped you if incomplete.",
+    "locale": "fa-IR",
+    "geo": [
+      35.6892,
+      51.389
+    ],
+    "device": {
+      "name": "pixel_8 Android 14 Persian RTL",
+      "profile": "pixel_8",
+      "android_api": 34,
+      "font_scale": 1.3,
+      "theme": "dark",
+      "reduce_motion": true
+    }
+  },
+  {
+    "id": "nomora-36",
+    "platform": "android",
+    "profile": "Persian-speaking low-confidence beginner, hesitates before tapping and needs reassuring, unambiguous feedback. Give a candid consumer-style opinion, not generic praise.",
+    "goal": "Play Color Pulse from its entry screen. Follow the color/number rule without relying on color alone; check accessibility, rule clarity, errors and perceived mental effort. Try to reach a genuine end state (win, loss or a clear stopping point), then decide whether you would voluntarily replay it. Record exact completion status and what stopped you if incomplete.",
+    "locale": "fa-IR",
+    "geo": [
+      35.6892,
+      51.389
+    ],
+    "device": {
+      "name": "pixel_6 Android 14 Persian RTL",
+      "profile": "pixel_6",
+      "android_api": 34,
+      "font_scale": 0.85,
+      "theme": "light"
+    }
+  },
+  {
+    "id": "nomora-37",
+    "platform": "android",
+    "profile": "Persian-speaking experienced puzzle fan, looks for exploits, repetition and meaningful strategic depth. Give a candid consumer-style opinion, not generic praise.",
+    "goal": "Play Rule Switch from its entry screen. Adapt when the rule changes; test transitions, ambiguous instructions, scoring and whether the mode remains interesting. Try to reach a genuine end state (win, loss or a clear stopping point), then decide whether you would voluntarily replay it. Record exact completion status and what stopped you if incomplete.",
+    "locale": "fa-IR",
+    "geo": [
+      35.6892,
+      51.389
+    ],
+    "device": {
+      "name": "pixel_7 Android 14 Persian RTL",
+      "profile": "pixel_7",
+      "android_api": 34,
+      "font_scale": 1,
+      "theme": "dark"
+    }
+  },
+  {
+    "id": "nomora-38",
+    "platform": "android",
+    "profile": "Persian-speaking visual simplicity seeker, is sensitive to clutter, animation and small text. Give a candid consumer-style opinion, not generic praise.",
+    "goal": "Play Rule Switch from its entry screen. Adapt when the rule changes; test transitions, ambiguous instructions, scoring and whether the mode remains interesting. Try to reach a genuine end state (win, loss or a clear stopping point), then decide whether you would voluntarily replay it. Record exact completion status and what stopped you if incomplete.",
+    "locale": "fa-IR",
+    "geo": [
+      35.6892,
+      51.389
+    ],
+    "device": {
+      "name": "pixel_8 Android 14 Persian RTL",
+      "profile": "pixel_8",
+      "android_api": 34,
+      "font_scale": 1.15,
+      "theme": "light"
+    }
+  },
+  {
+    "id": "nomora-39",
+    "platform": "android",
+    "profile": "Persian-speaking one-handed phone user, uses the app with one thumb and notices awkward touch targets. Give a candid consumer-style opinion, not generic praise.",
+    "goal": "Play Rule Switch from its entry screen. Adapt when the rule changes; test transitions, ambiguous instructions, scoring and whether the mode remains interesting. Try to reach a genuine end state (win, loss or a clear stopping point), then decide whether you would voluntarily replay it. Record exact completion status and what stopped you if incomplete.",
+    "locale": "fa-IR",
+    "geo": [
+      35.6892,
+      51.389
+    ],
+    "device": {
+      "name": "pixel_6 Android 14 Persian RTL",
+      "profile": "pixel_6",
+      "android_api": 34,
+      "font_scale": 1.3,
+      "theme": "dark"
+    }
+  },
+  {
+    "id": "nomora-40",
+    "platform": "android",
+    "profile": "English-speaking returning casual player, judges whether the game is worth opening again tomorrow. Give a candid consumer-style opinion, not generic praise.",
+    "goal": "Play Rule Switch from its entry screen. Adapt when the rule changes; test transitions, ambiguous instructions, scoring and whether the mode remains interesting. Try to reach a genuine end state (win, loss or a clear stopping point), then decide whether you would voluntarily replay it. Record exact completion status and what stopped you if incomplete.",
+    "locale": "en-US",
+    "geo": [
+      37.7749,
+      -122.4194
+    ],
+    "device": {
+      "name": "pixel_7 Android 14 English",
+      "profile": "pixel_7",
+      "android_api": 34,
+      "font_scale": 0.85,
+      "theme": "light"
+    }
+  },
+  {
+    "id": "nomora-41",
+    "platform": "android",
+    "profile": "Persian-speaking brand-new casual player, has never played a number puzzle and needs clear instructions. Give a candid consumer-style opinion, not generic praise.",
+    "goal": "Play Rule Switch from its entry screen. Adapt when the rule changes; test transitions, ambiguous instructions, scoring and whether the mode remains interesting. Try to reach a genuine end state (win, loss or a clear stopping point), then decide whether you would voluntarily replay it. Record exact completion status and what stopped you if incomplete.",
+    "locale": "fa-IR",
+    "geo": [
+      35.6892,
+      51.389
+    ],
+    "device": {
+      "name": "pixel_8 Android 14 Persian RTL",
+      "profile": "pixel_8",
+      "android_api": 34,
+      "font_scale": 1,
+      "theme": "dark"
+    }
+  },
+  {
+    "id": "nomora-42",
+    "platform": "android",
+    "profile": "Persian-speaking patient analytical player, reads every instruction and checks whether rules are internally consistent. Give a candid consumer-style opinion, not generic praise.",
+    "goal": "Play Rule Switch from its entry screen. Adapt when the rule changes; test transitions, ambiguous instructions, scoring and whether the mode remains interesting. Try to reach a genuine end state (win, loss or a clear stopping point), then decide whether you would voluntarily replay it. Record exact completion status and what stopped you if incomplete.",
+    "locale": "fa-IR",
+    "geo": [
+      35.6892,
+      51.389
+    ],
+    "device": {
+      "name": "pixel_6 Android 14 Persian RTL",
+      "profile": "pixel_6",
+      "android_api": 34,
+      "font_scale": 1.15,
+      "theme": "light",
+      "reduce_motion": true
+    }
+  },
+  {
+    "id": "nomora-43",
+    "platform": "android",
+    "profile": "Persian-speaking fast impatient player, taps quickly and dislikes waiting, unclear delays or penalties. Give a candid consumer-style opinion, not generic praise.",
+    "goal": "Play Rule Switch from its entry screen. Adapt when the rule changes; test transitions, ambiguous instructions, scoring and whether the mode remains interesting. Try to reach a genuine end state (win, loss or a clear stopping point), then decide whether you would voluntarily replay it. Record exact completion status and what stopped you if incomplete.",
+    "locale": "fa-IR",
+    "geo": [
+      35.6892,
+      51.389
+    ],
+    "device": {
+      "name": "pixel_7 Android 14 Persian RTL",
+      "profile": "pixel_7",
+      "android_api": 34,
+      "font_scale": 1.3,
+      "theme": "dark"
+    }
+  },
+  {
+    "id": "nomora-44",
+    "platform": "android",
+    "profile": "Persian-speaking easily distracted play style, prefers short rounds, low clutter and immediate feedback; may lose track during long instructions. Give a candid consumer-style opinion, not generic praise.",
+    "goal": "Play Rule Switch from its entry screen. Adapt when the rule changes; test transitions, ambiguous instructions, scoring and whether the mode remains interesting. Try to reach a genuine end state (win, loss or a clear stopping point), then decide whether you would voluntarily replay it. Record exact completion status and what stopped you if incomplete.",
+    "locale": "fa-IR",
+    "geo": [
+      35.6892,
+      51.389
+    ],
+    "device": {
+      "name": "pixel_8 Android 14 Persian RTL",
+      "profile": "pixel_8",
+      "android_api": 34,
+      "font_scale": 0.85,
+      "theme": "light",
+      "network": "slow"
+    }
   }
 ]

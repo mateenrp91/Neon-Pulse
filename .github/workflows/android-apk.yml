@@ -1,8 +1,9 @@
 name: Build Android APK
+# Rebuild after exact-source logo preservation update.
 
 on:
   push:
-    branches: [main]
+    branches: [main, qa/nomora-50-ai-testers]
     paths-ignore:
       - 'downloads/**'
   workflow_dispatch:
@@ -35,6 +36,39 @@ jobs:
       - name: Install dependencies
         run: bun install --frozen-lockfile
 
+      - name: Prepare Nomora logo and Android launcher icons
+        run: |
+          # Use the newly uploaded original logo file; do not decode the obsolete Base64 copy.
+          test -s store-assets/nomora-logo.webp
+          cp store-assets/nomora-logo.webp public/nomora-logo.webp
+          python3 -m pip install --user pillow
+          python3 - <<'PY'
+          from pathlib import Path
+          from PIL import Image
+          source = Image.open("store-assets/nomora-logo.webp")
+          # Preserve the source image mode, colors, and alpha channel exactly. No added background,
+          # recoloring, transparency flattening, foreground extraction, or adaptive mask.
+          for density, size in [
+              ("mipmap-mdpi", 48), ("mipmap-hdpi", 72),
+              ("mipmap-xhdpi", 96), ("mipmap-xxhdpi", 144),
+              ("mipmap-xxxhdpi", 192),
+          ]:
+              folder = Path("android/app/src/main/res") / density
+              folder.mkdir(parents=True, exist_ok=True)
+              icon = source.resize((size, size), Image.Resampling.LANCZOS)
+              icon.save(folder / "ic_launcher.png", format="PNG", optimize=True)
+              icon.save(folder / "ic_launcher_round.png", format="PNG", optimize=True)
+          source.resize((512, 512), Image.Resampling.LANCZOS).save(
+              "store-assets/cafe-bazaar-icon-512.png", format="PNG", optimize=True
+          )
+          source.resize((256, 256), Image.Resampling.LANCZOS).save(
+              "public/favicon.png", format="PNG", optimize=True
+          )
+          PY
+          # Force Android to use the exact full-color raster launcher icons.
+          rm -f android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
+          rm -f android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
+
       - name: Type check
         run: bun run lint
 
@@ -47,25 +81,59 @@ jobs:
       - name: Sync Capacitor Android project
         run: bunx cap sync android
 
+      - name: Configure release signing
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          test -n "$ANDROID_KEYSTORE_BASE64" || (echo "Missing ANDROID_KEYSTORE_BASE64 GitHub secret" && exit 1)
+          test -n "$ANDROID_KEYSTORE_PASSWORD" || (echo "Missing ANDROID_KEYSTORE_PASSWORD GitHub secret" && exit 1)
+          test -n "$ANDROID_KEY_ALIAS" || (echo "Missing ANDROID_KEY_ALIAS GitHub secret" && exit 1)
+          test -n "$ANDROID_KEY_PASSWORD" || (echo "Missing ANDROID_KEY_PASSWORD GitHub secret" && exit 1)
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > android/nomora-release.jks
+          cat > android/keystore.properties <<EOF
+          storeFile=nomora-release.jks
+          storePassword=$ANDROID_KEYSTORE_PASSWORD
+          keyAlias=$ANDROID_KEY_ALIAS
+          keyPassword=$ANDROID_KEY_PASSWORD
+          EOF
+          chmod 600 android/nomora-release.jks android/keystore.properties
+          keytool -list -v -keystore android/nomora-release.jks -storepass "$ANDROID_KEYSTORE_PASSWORD" -alias "$ANDROID_KEY_ALIAS" > /tmp/nomora-signing-cert.txt
+          if grep -qi 'Android Debug' /tmp/nomora-signing-cert.txt; then
+            echo "ERROR: Debug certificate detected. A dedicated release keystore is required."
+            exit 1
+          fi
+          grep -E 'Alias name:|Owner:|Issuer:' /tmp/nomora-signing-cert.txt
+
       - name: Build signed release APK
         run: |
           chmod +x android/gradlew
           cd android
           ./gradlew --no-daemon assembleRelease
           mkdir -p ../downloads
-          cp app/build/outputs/apk/release/app-release.apk ../downloads/Neon-Pulse-universal.apk
+          cp app/build/outputs/apk/release/app-release.apk ../downloads/Nomora-universal.apk
+          APKSIGNER=$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -n 1)
+          test -x "$APKSIGNER"
+          "$APKSIGNER" verify --verbose --print-certs ../downloads/Nomora-universal.apk | tee /tmp/nomora-apk-signature.txt
+          if grep -qi 'Android Debug' /tmp/nomora-apk-signature.txt; then
+            echo "ERROR: APK is signed with the Android debug certificate."
+            exit 1
+          fi
 
       - name: Verify APK output
         run: |
-          test -s downloads/Neon-Pulse-universal.apk
-          file downloads/Neon-Pulse-universal.apk
-          sha256sum downloads/Neon-Pulse-universal.apk
+          test -s downloads/Nomora-universal.apk
+          file downloads/Nomora-universal.apk
+          sha256sum downloads/Nomora-universal.apk
 
       - name: Upload universal APK
         uses: actions/upload-artifact@v4
         with:
-          name: Neon-Pulse-Android-Universal-Release
-          path: downloads/Neon-Pulse-universal.apk
+          name: Nomora-Android-Universal-Release
+          path: downloads/Nomora-universal.apk
           if-no-files-found: error
           retention-days: 30
 
@@ -73,10 +141,10 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add downloads/Neon-Pulse-universal.apk
+          git add downloads/Nomora-universal.apk
           if git diff --cached --quiet; then
             echo "APK is already up to date."
           else
-            git commit -m "Publish universal Android release APK"
+            git commit -m "Publish Nomora universal Android release APK"
             git push
           fi

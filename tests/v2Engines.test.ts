@@ -27,7 +27,11 @@ import {
 } from '../src/engines/adaptive-difficulty/adaptiveEngine.ts';
 import {
   calculateXpEarned,
+  getCareerXpFromCompletedStages,
   getLevelFromXp,
+  MAX_CAREER_XP,
+  MAX_PLAYER_LEVEL,
+  xpForFirstClear,
 } from '../src/engines/progression/progressionEngine.ts';
 import {
   createFreshSave,
@@ -74,6 +78,37 @@ test('Layout Engine generates distinct non-overlapping coordinates for all 8 sha
     centroids.add(sig);
   }
   assert.ok(centroids.size >= 6, 'Shapes must produce visually distinct patterns');
+});
+
+test('Nomora career XP reaches level 1000 only after all unique campaign stages', () => {
+  assert.equal(MAX_PLAYER_LEVEL, 1000);
+  assert.equal(xpForFirstClear('easy'), 90);
+  assert.equal(xpForFirstClear('medium'), 100);
+  assert.equal(xpForFirstClear('hard'), 110);
+
+  const progress: Record<string, { completed: boolean }> = {};
+  const modes = ['number_rush', 'shadow_memory', 'sudden_death', 'color_pulse', 'rule_switch'];
+  const tiers = ['easy', 'medium', 'hard'];
+  for (const mode of modes) {
+    for (const tier of tiers) {
+      for (let stage = 1; stage <= 360; stage++) {
+        progress[`${mode}:${tier}:${stage}`] = { completed: true };
+      }
+    }
+  }
+
+  assert.equal(getCareerXpFromCompletedStages(progress), MAX_CAREER_XP);
+  assert.equal(getLevelFromXp(MAX_CAREER_XP).level, 1000);
+
+  const partial = { ...progress };
+  delete partial['rule_switch:hard:360'];
+  assert.equal(getLevelFromXp(getCareerXpFromCompletedStages(partial)).level, 999);
+  assert.equal(getCareerXpFromCompletedStages({
+    'number_rush:easy:1': { completed: true },
+    'number_rush:easy:1:duplicate': { completed: true },
+    'unknown_mode:hard:2': { completed: true },
+    'number_rush:hard:999': { completed: true },
+  }), 90);
 });
 
 test('Drifting & Stealth modifiers respect bounds and reduced-motion safety', () => {

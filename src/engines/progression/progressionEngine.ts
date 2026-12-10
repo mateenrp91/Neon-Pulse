@@ -19,8 +19,46 @@ export const RANK_TITLES: Array<{
   { minLevel: 50, en: 'Elite Synthesizer', fa: 'نخبه ترکیبی' },
 ];
 
-export function xpRequiredForLevel(level: number): number {
-  return Math.round(140 + (level - 1) * 65 + Math.pow(level - 1, 1.35) * 18);
+export const MAX_PLAYER_LEVEL = 1000;
+export const TOTAL_CORE_STAGES = 5 * 3 * 360;
+export const MAX_CAREER_XP = TOTAL_CORE_STAGES * 100;
+export const XP_PER_LEVEL = MAX_CAREER_XP / (MAX_PLAYER_LEVEL - 1);
+
+export function xpForFirstClear(tier: 'easy' | 'medium' | 'hard'): number {
+  return tier === 'easy' ? 90 : tier === 'medium' ? 100 : 110;
+}
+
+export function getCareerXpFromCompletedStages(
+  levelProgress: Record<string, { completed: boolean }>
+): number {
+  let xp = 0;
+  const validModes = new Set([
+    'number_rush',
+    'shadow_memory',
+    'sudden_death',
+    'color_pulse',
+    'rule_switch',
+  ]);
+  for (const [key, progress] of Object.entries(levelProgress)) {
+    if (!progress?.completed) continue;
+    const parts = key.split(':');
+    if (parts.length !== 3) continue;
+    const [mode, tier, rawId] = parts;
+    const stageId = Number(rawId);
+    if (
+      !validModes.has(mode) ||
+      !Number.isInteger(stageId) ||
+      stageId < 1 ||
+      stageId > 360 ||
+      (tier !== 'easy' && tier !== 'medium' && tier !== 'hard')
+    ) continue;
+    xp += xpForFirstClear(tier);
+  }
+  return Math.min(MAX_CAREER_XP, xp);
+}
+
+export function xpRequiredForLevel(_level: number): number {
+  return XP_PER_LEVEL;
 }
 
 export function getLevelFromXp(totalXp: number): {
@@ -30,33 +68,23 @@ export function getLevelFromXp(totalXp: number): {
   rankEn: string;
   rankFa: string;
 } {
-  let lvl = 1;
-  let remaining = Math.max(0, totalXp);
-
-  while (lvl < 99) {
-    const req = xpRequiredForLevel(lvl);
-    if (remaining < req) {
-      const rank =
-        [...RANK_TITLES].reverse().find((r) => lvl >= r.minLevel) ??
-        RANK_TITLES[0];
-      return {
-        level: lvl,
-        currentLevelXp: remaining,
-        nextLevelXp: req,
-        rankEn: rank.en,
-        rankFa: rank.fa,
-      };
-    }
-    remaining -= req;
-    lvl++;
-  }
+  const safeXp = Math.max(0, Math.min(MAX_CAREER_XP, Math.floor(totalXp)));
+  const level = Math.min(
+    MAX_PLAYER_LEVEL,
+    1 + Math.floor(safeXp / XP_PER_LEVEL)
+  );
+  const currentLevelXp =
+    level === MAX_PLAYER_LEVEL ? 0 : safeXp % XP_PER_LEVEL;
+  const rank =
+    [...RANK_TITLES].reverse().find((r) => level >= r.minLevel) ??
+    RANK_TITLES[0];
 
   return {
-    level: 99,
-    currentLevelXp: 0,
-    nextLevelXp: 1000,
-    rankEn: 'Elite Synthesizer',
-    rankFa: 'نخبه ترکیبی',
+    level,
+    currentLevelXp,
+    nextLevelXp: Math.ceil(XP_PER_LEVEL),
+    rankEn: rank.en,
+    rankFa: rank.fa,
   };
 }
 

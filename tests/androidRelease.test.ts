@@ -134,7 +134,7 @@ test('GameSpeed presets scale Sudden Death fuse, 3-star targets, and Shadow Memo
 
 test('XP leveling and mission duplicate reward protection work atomically', () => {
   const lv1 = getLevelFromXp(0);
-  const lv2 = getLevelFromXp(350);
+  const lv2 = getLevelFromXp(600);
   assert.equal(lv1.level, 1);
   assert.ok(lv2.level >= 2);
 
