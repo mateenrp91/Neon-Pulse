@@ -25,6 +25,8 @@ import {
   requireFirebaseAuth,
   validateAuthEnvironment,
 } from './src/middleware/auth.ts';
+import { isDatabaseConfigured } from './src/db/index.ts';
+import { DEFAULT_PROGRESSION_CONFIG } from './src/engines/progression/stageGroupEngine.ts';
 import { getUtcWeekInfo } from './src/engines/leaderboard/weeklyRankingEngine.ts';
 import type { GameMode, ProgressionConfigData, RewardedAdPlacement } from './src/types/game.ts';
 
@@ -99,6 +101,10 @@ async function bootstrap() {
   app.use('/api', generalApiLimiter);
 
   app.get('/api/health', async (_req, res) => {
+    if (!isDatabaseConfigured) {
+      res.json({ ok: true, db: 'mock', utcWeek: getUtcWeekInfo() });
+      return;
+    }
     try {
       await checkDatabaseHealth();
       res.json({ ok: true, db: 'connected', utcWeek: getUtcWeekInfo() });
@@ -113,6 +119,10 @@ async function bootstrap() {
   });
 
   app.get('/api/config/progression', async (_req, res) => {
+    if (!isDatabaseConfigured) {
+      res.json(DEFAULT_PROGRESSION_CONFIG);
+      return;
+    }
     try {
       const cfg = await getActiveProgressionConfig();
       res.json(cfg);
@@ -127,6 +137,18 @@ async function bootstrap() {
       const body = req.body;
       if (!body || typeof body.anonPlayerId !== 'string' || body.anonPlayerId.trim().length < 6) {
         res.status(400).json({ error: 'Valid anonPlayerId is required' });
+        return;
+      }
+      if (!isDatabaseConfigured) {
+        res.json({
+          profile: {
+            ...body,
+            uid: req.user?.uid ?? null,
+            syncVersion: (Number(body.syncVersion) || 1) + 1,
+          },
+          levelProgress: body.levelProgress ?? {},
+          weeklyRankHistory: [],
+        });
         return;
       }
       const result = await syncPlayerProfile(body, req.user?.uid);
@@ -148,6 +170,20 @@ async function bootstrap() {
       const body = req.body;
       if (!body || typeof body.anonPlayerId !== 'string' || body.anonPlayerId.trim().length < 6) {
         res.status(400).json({ error: 'Valid anonPlayerId payload is required' });
+        return;
+      }
+      if (!isDatabaseConfigured) {
+        res.json({
+          profile: {
+            ...body,
+            uid,
+            syncVersion: (Number(body.syncVersion) || 1) + 1,
+          },
+          levelProgress: body.levelProgress ?? {},
+          weeklyRankHistory: [],
+          linkedEmail: email,
+          role: req.userRole ?? 'player',
+        });
         return;
       }
       const merged = await linkGuestToFirebaseAccount(uid, email, body);
@@ -182,6 +218,11 @@ async function bootstrap() {
 
       if (!req.user?.uid && !anonPlayerId) {
         res.status(400).json({ error: 'Valid anonPlayerId or authentication required' });
+        return;
+      }
+
+      if (!isDatabaseConfigured) {
+        res.json({ deleted: true });
         return;
       }
 
@@ -246,6 +287,18 @@ async function bootstrap() {
         res.status(400).json({ error: 'Invalid run payload' });
         return;
       }
+      if (!isDatabaseConfigured) {
+        res.json({
+          accepted: true,
+          duplicate: false,
+          validationStatus: 'valid',
+          reasonCodes: [],
+          weekId: getUtcWeekInfo().weekId,
+          ok: true,
+          status: 'edge_verified',
+        });
+        return;
+      }
       const result = await submitValidatedRun({
         anonPlayerId,
         displayName,
@@ -295,6 +348,17 @@ async function bootstrap() {
         return;
       }
 
+      if (!isDatabaseConfigured) {
+        const pulseDelta = placement === 'success_pulse_points' ? 50 : 0;
+        res.json({
+          accepted: true,
+          reasonCode: 'REWARD_GRANTED_MOCK',
+          pulsePointsDelta: pulseDelta,
+          pulsePoints: pulseDelta,
+        });
+        return;
+      }
+
       const outcome = await claimServerRewardTransaction({
         anonPlayerId: anonPlayerId.trim(),
         transactionId: transactionId.trim(),
@@ -331,6 +395,22 @@ async function bootstrap() {
       const anonPlayerId =
         typeof req.query.anonPlayerId === 'string' ? req.query.anonPlayerId.trim() : undefined;
 
+      if (!isDatabaseConfigured) {
+        const currentWeek = getUtcWeekInfo();
+        res.json({
+          weekInfo: currentWeek,
+          selectedWeekId: weekId || currentWeek.weekId,
+          availableWeeks: [currentWeek.weekId],
+          entries: [],
+          totalParticipants: 0,
+          currentPlayerRank: null,
+          ok: true,
+          source: 'in_memory_mock',
+          updatedAt: new Date().toISOString(),
+        });
+        return;
+      }
+
       const data = await getWeeklyLeaderboardData({ category, weekId, anonPlayerId });
       res.json({
         ...data,
@@ -349,6 +429,10 @@ async function bootstrap() {
       const events = Array.isArray(req.body?.events) ? req.body.events : [];
       if (events.length === 0) {
         res.json({ accepted: 0 });
+        return;
+      }
+      if (!isDatabaseConfigured) {
+        res.json({ accepted: events.length });
         return;
       }
       const outcome = await ingestAnalyticsBatch(events);

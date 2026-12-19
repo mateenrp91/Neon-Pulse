@@ -229,11 +229,19 @@ class AnalyticsClient {
   ): QueuedAnalyticsEvent | null {
     if (!this.consentEnabled || !this.anonPlayerId) return null;
 
-    const platform =
-      typeof window !== 'undefined' &&
-      (window as unknown as { Capacitor?: { isNativePlatform?: () => boolean } }).Capacitor?.isNativePlatform?.()
-        ? 'android'
-        : 'web';
+    const cap =
+      typeof window !== 'undefined'
+        ? (
+            window as unknown as {
+              Capacitor?: { isNativePlatform?: () => boolean; getPlatform?: () => string };
+            }
+          ).Capacitor
+        : undefined;
+    const platform = cap?.isNativePlatform?.()
+      ? cap.getPlatform?.() === 'ios'
+        ? 'ios'
+        : 'android'
+      : 'web';
 
     const ev: QueuedAnalyticsEvent = {
       eventId: generatePlayerUuid(),

@@ -10,6 +10,12 @@ const config: CapacitorConfig = {
     captureInput: true,
     webContentsDebuggingEnabled: false,
   },
+  ios: {
+    backgroundColor: '#050814',
+    contentInset: 'never',
+    allowsLinkPreview: false,
+    scrollEnabled: true,
+  },
   plugins: {
     SplashScreen: {
       launchAutoHide: false,

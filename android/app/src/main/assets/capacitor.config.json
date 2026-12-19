@@ -1,12 +1,18 @@
 {
 	"appId": "ir.neonpulse.numberrush",
-	"appName": "Neon Pulse",
+	"appName": "Nomora",
 	"webDir": "dist",
 	"android": {
 		"allowMixedContent": false,
 		"backgroundColor": "#050814",
 		"captureInput": true,
 		"webContentsDebuggingEnabled": false
+	},
+	"ios": {
+		"backgroundColor": "#050814",
+		"contentInset": "never",
+		"allowsLinkPreview": false,
+		"scrollEnabled": true
 	},
 	"plugins": {
 		"SplashScreen": {

@@ -57,6 +57,7 @@ import {
 import { RewardedAdModal } from './components/ads/RewardedAdModal';
 import { ModeTutorialModal } from './components/modals/ModeTutorialModal';
 import { WeeklyLeaderboardModal } from './components/modals/WeeklyLeaderboardModal';
+import { OfflineIndicator } from './components/pwa/OfflineIndicator';
 import {
   AchievementsModal,
   GameSetupModal,
@@ -999,6 +1000,7 @@ export function App() {
       )}
 
 
+      <OfflineIndicator language={save.language} />
     </ErrorBoundary>
   );
 }

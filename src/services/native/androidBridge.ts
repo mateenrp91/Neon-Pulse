@@ -13,6 +13,14 @@ export function isNativeAndroid(): boolean {
   }
 }
 
+export function isNativeIos(): boolean {
+  try {
+    return Capacitor.isNativePlatform() && Capacitor.getPlatform() === 'ios';
+  } catch {
+    return false;
+  }
+}
+
 export async function configureNativeStatusBar(appearance: AppearanceMode): Promise<void> {
   if (!Capacitor.isNativePlatform()) return;
   try {
@@ -20,9 +28,11 @@ export async function configureNativeStatusBar(appearance: AppearanceMode): Prom
     await StatusBar.setStyle({
       style: appearance === 'dark' ? Style.Dark : Style.Light,
     });
-    await StatusBar.setBackgroundColor({
-      color: appearance === 'dark' ? '#050814' : '#eef5ff',
-    });
+    if (isNativeAndroid()) {
+      await StatusBar.setBackgroundColor({
+        color: appearance === 'dark' ? '#050814' : '#eef5ff',
+      });
+    }
   } catch {
     // Web / unsupported browser ignores status bar plugin cleanly
   }
@@ -111,10 +121,10 @@ export function subscribeAndroidLifecycle(handlers: {
 }
 
 export async function exitAndroidApp(): Promise<void> {
-  if (!Capacitor.isNativePlatform()) return;
+  if (!isNativeAndroid()) return;
   try {
     await CapApp.exitApp();
   } catch {
-    // Ignore on non-native webviews
+    // Ignore on non-native webviews or iOS
   }
 }

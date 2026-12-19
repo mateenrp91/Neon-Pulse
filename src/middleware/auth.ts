@@ -1,7 +1,7 @@
 import type { NextFunction, Request, Response } from 'express';
 import type { DecodedIdToken } from 'firebase-admin/auth';
 import { adminAuth } from '../lib/firebase-admin.ts';
-import { db } from '../db/index.ts';
+import { db, isDatabaseConfigured } from '../db/index.ts';
 import { users } from '../db/schema.ts';
 import { eq } from 'drizzle-orm';
 
@@ -84,14 +84,18 @@ export async function requireFirebaseAuth(
     const email = (decoded.email || '').toLowerCase();
     const adminAllowed = isAdminEmail(email);
 
-    const existing = await db
-      .select({ role: users.role })
-      .from(users)
-      .where(eq(users.uid, decoded.uid))
-      .limit(1);
+    let dbRole: string | undefined;
+    if (isDatabaseConfigured) {
+      const existing = await db
+        .select({ role: users.role })
+        .from(users)
+        .where(eq(users.uid, decoded.uid))
+        .limit(1);
+      dbRole = existing[0]?.role;
+    }
 
     const resolvedRole: 'player' | 'admin' =
-      adminAllowed || existing[0]?.role === 'admin' ? 'admin' : 'player';
+      adminAllowed || dbRole === 'admin' ? 'admin' : 'player';
     req.userRole = resolvedRole;
     next();
   } catch (err) {

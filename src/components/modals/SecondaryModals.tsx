@@ -20,6 +20,7 @@ import {
   VolumeX,
   X,
 } from 'lucide-react';
+import { PWAInstallButton } from '../pwa/PWAInstallButton';
 import {
   AppearanceMode,
   AudioSettings,
@@ -522,6 +523,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
           <div className="text-xs font-bold text-slate-900 dark:text-white">{isFa ? 'ذخیره‌سازی محلی' : 'Local-only storage'}</div>
           <p className="text-xs leading-6 text-slate-600 dark:text-slate-300">{isFa ? 'پیشرفت، امتیازها و رکوردهای بازی فقط روی همین گوشی ذخیره می‌شوند. ورود با گوگل، همگام‌سازی ابری و آمار آنلاین غیرفعال است.' : 'Progress, scores and records are stored only on this device. Google sign-in, cloud sync and online statistics are disabled.'}</p>
           <div className="flex flex-wrap gap-2">
+            <PWAInstallButton language={save.language} />
             {onOpenAbout && <button type="button" onClick={onOpenAbout} className="min-h-[44px] px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-bold">{copy.aboutGame}</button>}
             {onOpenPrivacy && <button type="button" onClick={onOpenPrivacy} className="min-h-[44px] px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-bold">{copy.privacyPolicy}</button>}
           </div>

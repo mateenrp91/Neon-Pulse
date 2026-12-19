@@ -9,7 +9,7 @@ import {
 } from '../../types/game';
 import { RunSubmissionPayload } from '../../engines/leaderboard/antiCheatEngine';
 
-import { isNativeAndroid } from '../native/androidBridge';
+import { isNativeAndroid, isNativeIos } from '../native/androidBridge';
 
 const RAW_API_BASE =
   (typeof import.meta !== 'undefined' &&
@@ -30,7 +30,7 @@ export function isBackendConfiguredForRuntime(): boolean {
   if (typeof navigator !== 'undefined' && navigator.onLine === false) {
     return false;
   }
-  if (isNativeAndroid() && !API_BASE) {
+  if ((isNativeAndroid() || isNativeIos()) && !API_BASE) {
     return false;
   }
   return true;
@@ -70,8 +70,8 @@ async function apiFetch<T>(
   if (typeof navigator !== 'undefined' && navigator.onLine === false) {
     throw new OfflineBackendError('Device is offline');
   }
-  if (isNativeAndroid() && !API_BASE) {
-    throw new OfflineBackendError('Standalone Android offline mode');
+  if ((isNativeAndroid() || isNativeIos()) && !API_BASE) {
+    throw new OfflineBackendError('Standalone native offline mode');
   }
 
   const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
