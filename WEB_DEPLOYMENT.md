@@ -10,8 +10,10 @@ Nomora uses a single React 19 + TypeScript + Vite codebase (`dist/`) that runs i
 Install dependencies:
 
 ```bash
-npm install
+npm install --legacy-peer-deps
 ```
+
+> Note: Strict `npm install` currently reports an `ERESOLVE` peer conflict because `@capacitor-firebase/authentication@8.7.0` declares `peerOptional firebase@"^12.6.0"` while this project uses `firebase@"^13.4.0"`. Upgrading `@capacitor-firebase/authentication` to `9.0.0` requires `@capacitor/core >= 9.0.0`. See `PLATFORM_VALIDATION_REPORT.md` for details.
 
 ## 2. Environment Variables
 

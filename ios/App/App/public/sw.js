@@ -67,14 +67,10 @@ if (!self.define) {
     });
   };
 }
-define(['./workbox-2cde83c0'], (function (workbox) { 'use strict';
+define(['./workbox-aeb6ecaf'], (function (workbox) { 'use strict';
 
-  self.addEventListener('message', event => {
-    if (event.data && event.data.type === 'SKIP_WAITING') {
-      self.skipWaiting();
-    }
-  });
-
+  self.skipWaiting();
+  workbox.clientsClaim();
   /**
    * The precacheAndRoute() method efficiently caches and responds to
    * requests for URLs in the manifest.
@@ -189,21 +185,6 @@ define(['./workbox-2cde83c0'], (function (workbox) { 'use strict';
     "url": "assets/hero_avatar_ace_1795459465334-Cgr93DVw.jpg",
     "revision": null
   }, {
-    "url": "apple-touch-icon.png",
-    "revision": "7fb77d9a61085ea5b868121778b98810"
-  }, {
-    "url": "favicon.png",
-    "revision": "afddbbd36830ede6be15e109bd79d6ee"
-  }, {
-    "url": "pwa-192x192.png",
-    "revision": "b0a0612ab0099af746c0bd3cb51a1324"
-  }, {
-    "url": "pwa-512x512.png",
-    "revision": "4299713b22766f8cb9fe6bf49d2dc6de"
-  }, {
-    "url": "pwa-maskable-512x512.png",
-    "revision": "ca92cd026634a1adfdbc608c7e8b659b"
-  }, {
     "url": "manifest.webmanifest",
     "revision": "503c6ca5f50b0ea21ddf88b00349b359"
   }], {});
@@ -216,6 +197,6 @@ define(['./workbox-2cde83c0'], (function (workbox) { 'use strict';
   }) => url.pathname.startsWith("/api/"), new workbox.NetworkOnly(), 'GET');
   workbox.registerRoute(({
     url
-  }) => url.hostname.includes("firebaseapp.com") || url.hostname.includes("googleapis.com") || url.hostname.includes("identitytoolkit.googleapis.com") || url.hostname.includes("securetoken.googleapis.com"), new workbox.NetworkOnly(), 'GET');
+  }) => url.hostname.includes("firebaseapp.com") || url.hostname.includes("firebaseio.com") || url.hostname.includes("googleapis.com") || url.hostname.includes("identitytoolkit.googleapis.com") || url.hostname.includes("securetoken.googleapis.com"), new workbox.NetworkOnly(), 'GET');
 
 }));

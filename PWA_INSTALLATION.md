@@ -11,9 +11,10 @@ Nomora is configured as an installable Progressive Web App (PWA) using `vite-plu
   - Icons: `pwa-192x192.png` (`any`), `pwa-512x512.png` (`any`), `pwa-maskable-512x512.png` (`maskable` with safe-zone padding)
   - iOS Home Screen Icon: `apple-touch-icon.png` (180×180 opaque PNG)
 - **Service Worker**: `dist/sw.js`
-  - Precaches the app shell (`index.html`, JS, CSS, self-hosted Vazirmatn fonts, images, and icons).
+  - Precaches the app shell (37 unique entries, 0 duplicates: `index.html`, JS, CSS, self-hosted Vazirmatn fonts, images, manifest, and icons).
+  - Uses `skipWaiting`, `clientsClaim`, and `cleanupOutdatedCaches` so new deployments activate immediately and old caches do not block updates.
   - Uses `index.html` as navigation fallback (excluding `/api/*`).
-  - Explicitly uses `NetworkOnly` for `/api/*`, Firebase, and Google authentication endpoints so sensitive user data is never cached.
+  - Explicitly uses `NetworkOnly` for `/api/*`, `firebaseapp.com`, `firebaseio.com`, `googleapis.com`, `identitytoolkit.googleapis.com`, and `securetoken.googleapis.com` so sensitive user data and auth requests are never cached.
   - Skips registration automatically inside native Capacitor Android and iOS apps.
 - **In-App Install Prompt**: Available inside **Settings** when opened in a supported browser (automatically hidden when already installed or running natively).
 - **Offline Indicator**: Displays a non-intrusive badge when the device loses connectivity.

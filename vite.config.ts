@@ -13,13 +13,7 @@ export default defineConfig(() => {
       VitePWA({
         registerType: 'autoUpdate',
         injectRegister: false,
-        includeAssets: [
-          'favicon.png',
-          'apple-touch-icon.png',
-          'pwa-192x192.png',
-          'pwa-512x512.png',
-          'pwa-maskable-512x512.png',
-        ],
+        includeManifestIcons: false,
         manifest: {
           id: '/',
           name: 'Nomora',
@@ -58,9 +52,11 @@ export default defineConfig(() => {
         workbox: {
           globPatterns: ['**/*.{js,css,html,ico,png,jpg,jpeg,svg,woff,woff2}'],
           maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
+          skipWaiting: true,
+          clientsClaim: true,
+          cleanupOutdatedCaches: true,
           navigateFallback: 'index.html',
           navigateFallbackDenylist: [/^\/api\//],
-          cleanupOutdatedCaches: true,
           runtimeCaching: [
             {
               urlPattern: ({ url }) => url.pathname.startsWith('/api/'),
@@ -69,6 +65,7 @@ export default defineConfig(() => {
             {
               urlPattern: ({ url }) =>
                 url.hostname.includes('firebaseapp.com') ||
+                url.hostname.includes('firebaseio.com') ||
                 url.hostname.includes('googleapis.com') ||
                 url.hostname.includes('identitytoolkit.googleapis.com') ||
                 url.hostname.includes('securetoken.googleapis.com'),
@@ -84,7 +81,7 @@ export default defineConfig(() => {
     ],
     resolve: {
       alias: {
-        '@': path.resolve(__dirname, '.'),
+        '@': path.resolve(import.meta.dirname, '.'),
       },
     },
     server: {

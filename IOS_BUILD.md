@@ -1,6 +1,6 @@
 # Nomora — iOS Build & Submission Guide
 
-Nomora uses **Capacitor 8** with Swift Package Manager (`ios/App/App/Package.swift`) to wrap the shared web build (`dist/`) for iPhone and iPad.
+Nomora uses **Capacitor 8** with Swift Package Manager (`ios/App/CapApp-SPM/Package.swift`) to wrap the shared web build (`dist/`) for iPhone and iPad.
 
 ## Platform Identifiers
 
@@ -27,9 +27,11 @@ Compiling, signing, running on physical iOS devices, and uploading to TestFlight
 Whenever the web app changes, rebuild and sync:
 
 ```bash
-npm install
+npm install --legacy-peer-deps
 npm run cap:sync:ios
 ```
+
+> Note: `--legacy-peer-deps` is required until the upstream `@capacitor-firebase/authentication` (`peerOptional firebase@"^12.6.0"`) / `firebase@"^13.4.0"` peer version mismatch is aligned.
 
 To sync both Android and iOS together:
 
