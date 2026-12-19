@@ -18,7 +18,7 @@ import {
   syncProfileRemote,
 } from '../api/apiClient';
 import { persistSave } from '../storage/storageService';
-import { isNativeAndroid } from '../native/androidBridge';
+import { isNativeAndroid, isNativeIos } from '../native/androidBridge';
 
 const PENDING_RUNS_STORAGE_KEY = 'neon_pulse_pending_runs_v1';
 
@@ -328,9 +328,13 @@ export async function signInWithGoogleAndLink(save: UserGameSave): Promise<{
       ok: false,
       configError: isConfigError,
       errorMessage: isConfigError
-        ? save.language === 'fa'
-          ? 'پیکربندی بومی ورود گوگل (google-services.json / کلید امضای SHA-1) در این بیلد تکمیل نشده است.'
-          : 'Native Google Sign-In is missing Firebase Android configuration (google-services.json / SHA-1).'
+        ? isNativeIos()
+          ? save.language === 'fa'
+            ? 'پیکربندی بومی ورود گوگل روی iOS (فایل GoogleService-Info.plist و URL Scheme) در این بیلد تکمیل نشده است.'
+            : 'Native Google Sign-In on iOS is missing Firebase configuration (GoogleService-Info.plist / reversed client ID URL scheme).'
+          : save.language === 'fa'
+            ? 'پیکربندی بومی ورود گوگل (google-services.json / کلید امضای SHA-1) در این بیلد تکمیل نشده است.'
+            : 'Native Google Sign-In is missing Firebase Android configuration (google-services.json / SHA-1).'
         : msg,
     };
   }
